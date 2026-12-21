@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1e36" />
+  <meta name="description" content="Kartu Ucapan Afirmasi Personal — Dale Carnegie Training" />
+  <title>Kartu Afirmasi • Dale Carnegie</title>
+
+  <!-- Google Fonts dengan fallback sistem yang tetap rapi jika offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Latar belakang ambien & kanvas partikel konfeti -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell" id="app-shell">
+    <!-- ================================================================
+         STAGE 1: SAMPUL / AMPLOP TERTUTUP (TAMPIL PERTAMA KALI)
+         ================================================================ -->
+    <section
+      class="stage stage-cover is-active"
+      id="stage-cover"
+      aria-label="Sampul Kartu Afirmasi"
+    >
+      <div class="envelope-card">
+        <!-- Ornamen sudut emas -->
+        <span class="corner corner-tl" aria-hidden="true"></span>
+        <span class="corner corner-tr" aria-hidden="true"></span>
+        <span class="corner corner-bl" aria-hidden="true"></span>
+        <span class="corner corner-br" aria-hidden="true"></span>
+
+        <div class="cover-inner">
+          <div class="cover-top">
+            <span class="event-pill" id="cover-brand">Dale Carnegie Training</span>
+            <p class="cover-subtitle" id="cover-subtitle">Personal Affirmation Note</p>
+          </div>
+
+          <div class="cover-center">
+            <!-- Medali segel / inisial -->
+            <div class="wax-seal" aria-hidden="true">
+              <div class="wax-seal-ring">
+                <span class="wax-seal-initials" id="cover-initials">LI</span>
+              </div>
+            </div>
+
+            <div class="cover-recipient">
+              <p class="for-label">Pesan Khusus Untuk</p>
+              <h1 class="cover-name" id="cover-name">Lorem Ipsum Satu</h1>
+              <p class="cover-badge" id="cover-badge">The Inspiring Communicator</p>
+            </div>
+          </div>
+
+          <div class="cover-footer">
+            <button type="button" class="btn-open" id="btn-open">
+              <span class="btn-open-text">Buka Pesan Afirmasi</span>
+              <svg class="btn-open-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M5 12H19M19 12L13 6M19 12L13 18"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <p class="cover-meta" id="cover-meta">Kelompok Alpha • Batch 2026</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STAGE 2: KARTU TERBUKA (ADAPTIF: VERTIKAL DI 9:16, BUKU DI 16:9)
+         ================================================================ -->
+    <section
+      class="stage stage-card"
+      id="stage-card"
+      aria-label="Isi Kartu Afirmasi"
+      hidden
+    >
+      <article class="folio">
+        <!-- PANEL KIRI (Identitas Penerima — Navy & Gold Foil) -->
+        <aside class="folio-cover">
+          <span class="corner corner-tl" aria-hidden="true"></span>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
+
+          <div class="folio-cover-top">
+            <span class="event-pill event-pill-sm" id="card-brand">Dale Carnegie Training</span>
+          </div>
+
+          <div class="folio-identity">
+            <div class="avatar-frame" id="card-avatar">
+              <img
+                id="card-photo"
+                class="avatar-photo"
+                alt="Foto penerima"
+                hidden
+              />
+              <span class="avatar-initials" id="card-initials">LI</span>
+            </div>
+
+            <div class="identity-text">
+              <p class="for-label">Apresiasi Untuk</p>
+              <h2 class="card-name" id="card-name">Lorem Ipsum Satu</h2>
+              <p class="card-badge" id="card-badge">The Inspiring Communicator</p>
+            </div>
+          </div>
+
+          <div class="strengths-block">
+            <p class="section-micro-label">Hal Hebat Darimu</p>
+            <ul class="strengths-list" id="card-strengths"></ul>
+          </div>
+
+          <blockquote class="cover-quote" id="card-quote">
+            “Lorem ipsum dolor sit amet, consectetur adipiscing elit.”
+          </blockquote>
+        </aside>
+
+        <!-- PANEL KANAN (Surat Afirmasi — Kertas Linen Krem Hangat) -->
+        <div class="folio-letter">
+          <div class="letter-scroll" id="letter-scroll">
+            <header class="letter-header">
+              <span class="letter-date" id="letter-date">Desember 2026</span>
+              <p class="letter-salutation">
+                Halo, <span id="letter-nickname">Lorem</span>
+              </p>
+            </header>
+
+            <div class="letter-highlight">
+              <p id="letter-headline">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+              </p>
+            </div>
+
+            <div class="letter-body" id="letter-body"></div>
+
+            <footer class="letter-signature">
+              <div class="signature-divider" aria-hidden="true"></div>
+              <p class="signature-closing">Dengan apresiasi hangat,</p>
+              <p class="signature-name" id="sender-name">Lorem Sender</p>
+              <p class="signature-meta">
+                <span id="sender-role">Rekan Satu Kelompokmu</span>
+                <span class="dot-sep">•</span>
+                <span id="sender-group">Kelompok Alpha • Batch 2026</span>
+              </p>
+            </footer>
+          </div>
+
+          <!-- Tombol aksi bawah kartu -->
+          <div class="letter-actions">
+            <button type="button" class="btn-secondary" id="btn-close">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M19 12H5M5 12L11 6M5 12L11 18"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Sampul</span>
+            </button>
+
+            <div class="letter-actions-right">
+              <button type="button" class="btn-secondary" id="btn-copy-quote">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect
+                    x="9"
+                    y="9"
+                    width="11"
+                    height="11"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  />
+                  <path
+                    d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  />
+                </svg>
+                <span>Salin Pesan</span>
+              </button>
+
+              <button type="button" class="btn-secondary" id="btn-print">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6 9V4H18V9M6 18H4C2.89543 18 2 17.1046 2 16V11C2 9.89543 2.89543 9 4 9H20C21.1046 9 22 9.89543 22 11V16C22 17.1046 21.1046 18 20 18H18M6 14H18V20H6V14Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>Simpan PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================
+         STAGE 3: HALAMAN FALLBACK (JIKA KODE QR TIDAK VALID / KOSONG)
+         ================================================================ -->
+    <section
+      class="stage stage-notfound"
+      id="stage-notfound"
+      aria-label="Halaman Tidak Ditemukan"
+      hidden
+    >
+      <div class="notfound-card">
+        <span class="event-pill" id="nf-brand">Dale Carnegie Training</span>
+        <div class="wax-seal wax-seal-sm" aria-hidden="true">
+          <div class="wax-seal-ring">
+            <span class="wax-seal-initials">QR</span>
+          </div>
+        </div>
+        <h1 class="notfound-title">Pindai QR Code pada Kartumu</h1>
+        <p class="notfound-desc">
+          Setiap kartu fisik memiliki QR Code personal yang langsung mengarah ke
+          halaman ucapan afirmasi khusus atas namamu. Pastikan link yang dibuka
+          sudah lengkap sesuai hasil scan kamera HP.
+        </p>
+        <p class="notfound-meta" id="nf-meta">Kelompok Alpha • Batch 2026</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Panel Preview Demo (otomatis hilang jika demoMode: false di data.js) -->
+  <aside class="demo-bar" id="demo-bar" hidden aria-label="Panel Preview Demo">
+    <div class="demo-bar-inner">
+      <span class="demo-tag">DEMO PREVIEW</span>
+      <div class="demo-controls">
+        <label class="sr-only" for="demo-select">Pilih contoh penerima</label>
+        <select id="demo-select" class="demo-select"></select>
+        <button type="button" class="demo-copy-btn" id="demo-copy-url" title="Salin link personal untuk QR Code">
+          Salin Link QR
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast notifikasi -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

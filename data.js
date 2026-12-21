@@ -39,7 +39,7 @@ window.CARD_CONFIG = {
       name: "Sukma",
       nickname: "Sukma",
       initials: "S",
-      photo: "", // Opsional: isi "assets/sukma.jpg" jika ingin pakai foto
+      photo: "assets/sukma.jpg",
       badge: "Sang Pencair Suasana",
       headline:
         "Begitu suasana sedikit mulai tegang, satu celetukan fresh darimu langsung bikin satu ruangan kembali cair dan hangat.",
@@ -63,7 +63,7 @@ window.CARD_CONFIG = {
       name: "Mia",
       nickname: "Mia",
       initials: "M",
-      photo: "", // Opsional: isi "assets/mia.jpg"
+      photo: "assets/mia.jpg",
       badge: "Lorem Trait Mia",
       headline:
         "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
@@ -85,7 +85,7 @@ window.CARD_CONFIG = {
       name: "Audrey",
       nickname: "Audrey",
       initials: "A",
-      photo: "", // Opsional: isi "assets/audrey.jpg"
+      photo: "assets/audrey.jpg",
       badge: "Lorem Trait Audrey",
       headline:
         "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.",
@@ -107,7 +107,7 @@ window.CARD_CONFIG = {
       name: "Jojo",
       nickname: "Jojo",
       initials: "J",
-      photo: "", // Opsional: isi "assets/jojo.jpg"
+      photo: "assets/jojo.jpg",
       badge: "Lorem Trait Jojo",
       headline:
         "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
@@ -129,7 +129,7 @@ window.CARD_CONFIG = {
       name: "Sinta",
       nickname: "Sinta",
       initials: "S",
-      photo: "", // Opsional: isi "assets/sinta.jpg"
+      photo: "assets/sinta.jpg",
       badge: "Lorem Trait Sinta",
       headline:
         "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum.",
@@ -151,7 +151,7 @@ window.CARD_CONFIG = {
       name: "Reza",
       nickname: "Reza",
       initials: "R",
-      photo: "", // Opsional: isi "assets/reza.jpg"
+      photo: "assets/reza.jpg",
       badge: "Lorem Trait Reza",
       headline:
         "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur.",

@@ -18,6 +18,9 @@
     // Sampul
     coverBrand: document.getElementById("cover-brand"),
     coverSubtitle: document.getElementById("cover-subtitle"),
+    coverMedallion: document.getElementById("cover-medallion"),
+    coverPhoto: document.getElementById("cover-photo"),
+    coverSealRing: document.getElementById("cover-seal-ring"),
     coverInitials: document.getElementById("cover-initials"),
     coverName: document.getElementById("cover-name"),
     coverBadge: document.getElementById("cover-badge"),
@@ -160,8 +163,28 @@
     const initials = computeInitials(member.name, member.initials);
     document.title = `Untuk ${member.name} • Kartu Afirmasi`;
 
-    // Isi Sampul
+    // Isi Sampul (termasuk avatar di halaman pembuka)
     el.coverInitials.textContent = initials;
+    if (member.photo && member.photo.trim() && el.coverPhoto) {
+      el.coverPhoto.src = member.photo.trim();
+      el.coverPhoto.alt = `Avatar ${member.name}`;
+      el.coverPhoto.hidden = false;
+      if (el.coverSealRing) el.coverSealRing.hidden = true;
+      el.coverMedallion?.classList.add("has-photo");
+      el.coverPhoto.onerror = () => {
+        el.coverPhoto.hidden = true;
+        if (el.coverSealRing) el.coverSealRing.hidden = false;
+        el.coverMedallion?.classList.remove("has-photo");
+      };
+    } else {
+      if (el.coverPhoto) {
+        el.coverPhoto.hidden = true;
+        el.coverPhoto.removeAttribute("src");
+      }
+      if (el.coverSealRing) el.coverSealRing.hidden = false;
+      el.coverMedallion?.classList.remove("has-photo");
+    }
+
     el.coverName.textContent = member.name;
     el.coverBadge.textContent = member.badge || "";
     el.coverBadge.hidden = !member.badge;

@@ -39,21 +39,21 @@ window.CARD_CONFIG = {
       nickname: "Sukma",
       initials: "S",
       photo: "", // Opsional: isi "assets/sukma.jpg" jika ingin pakai foto
-      badge: "Lorem Trait Sukma",
+      badge: "Sang Pencair Suasana",
       headline:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+        "Kehadiranmu selalu punya cara alami untuk membuat ruangan yang tegang jadi terasa jauh lebih hangat dan cair.",
       paragraphs: [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-        "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Terima kasih sudah menjadi rekan belajar yang luar biasa selama pelatihan ini!"
+        "Selama sesi pelatihan Dale Carnegie ini, satu hal hebat yang paling terasa darimu adalah betapa mudahnya kamu mencairkan suasana. Di saat situasi training sedang terasa cukup tegang atau serius, selalu ada saja celetukan-celetukan lucumu yang datang di momen yang tepat.",
+        "Mungkin terlihat sederhana, tapi kemampuanmu itu berdampak besar buat kami semua. Tawa ringan yang kamu bawa bikin suasana belajar jadi lebih santai, pikiran lebih terbuka, dan setiap orang merasa lebih nyaman untuk berani berbicara dan berekspresi.",
+        "Terima kasih ya, Sukma, sudah membawa keceriaan dan kehangatan di setiap pertemuan kita. Terus pertahankan karaktermu yang hangat dan menyenangkan ini—di lingkungan mana pun nanti, kehadiranmu pasti selalu bikin suasana jadi lebih hidup!"
       ],
       strengths: [
-        "Positive Energy",
-        "Active Listener",
-        "Courageous Voice"
+        "Pencair Suasana",
+        "Humoris & Spontan",
+        "Pembawa Energi Hangat"
       ],
       closingQuote:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit — sed do eiusmod tempor."
+        "Satu celetukan tulus yang mengundang tawa adalah cara paling indah untuk menghangatkan satu ruangan."
     },
 
     "mia-3p9r": {
@@ -78,12 +78,12 @@ window.CARD_CONFIG = {
         "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
     },
 
-    "audret-7x2n": {
-      name: "Audret",
-      nickname: "Audret",
+    "audrey-7x2n": {
+      name: "Audrey",
+      nickname: "Audrey",
       initials: "A",
-      photo: "", // Opsional: isi "assets/audret.jpg"
-      badge: "Lorem Trait Audret",
+      photo: "", // Opsional: isi "assets/audrey.jpg"
+      badge: "Lorem Trait Audrey",
       headline:
         "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.",
       paragraphs: [

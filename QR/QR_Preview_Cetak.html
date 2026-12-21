@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar QR Code &amp; Preview Kartu Cetak — Dale Carnegie</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 20px 48px;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #eef1f6;
+      color: #16233a;
+    }
+    .header {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+    .header p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: #526078;
+    }
+    .btn-print {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: #0f1e36;
+      color: #ebd19a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-print:hover {
+      background: #1a3055;
+    }
+    .sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .print-card {
+      background: linear-gradient(155deg, #172b4d 0%, #0f1e36 100%);
+      color: #faf6ee;
+      border: 1.5px solid #c8a056;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 185px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .card-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #ebd19a;
+    }
+    .dc-mark {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ebd19a;
+      font-weight: 700;
+    }
+    .label {
+      margin: 6px 0 0;
+      font-size: 0.78rem;
+      color: rgba(250, 246, 238, 0.72);
+    }
+    .name {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      line-height: 1.1;
+      color: #fffdf8;
+    }
+    .hint {
+      margin: 6px 0 0;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: rgba(250, 246, 238, 0.75);
+    }
+    .card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .card-right img {
+      width: 126px;
+      height: 126px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 4px;
+      display: block;
+    }
+    .slug {
+      font-size: 0.66rem;
+      color: rgba(235, 209, 154, 0.8);
+      font-family: Consolas, monospace;
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .header { display: none; }
+      .sheet {
+        max-width: none;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8mm;
+      }
+      .print-card {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        min-height: 55mm;
+        border-radius: 4mm;
+        padding: 5mm;
+      }
+      .card-right img {
+        width: 34mm;
+        height: 34mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>QR Code Kartu Afirmasi — Dale Carnegie</h1>
+      <p>Tes scan langsung dari layar pakai kamera HP, atau klik <strong>Cetak / Simpan PDF (A4)</strong> untuk dicetak &amp; dipotong.</p>
+    </div>
+    <button class="btn-print" onclick="window.print()">Cetak / Simpan PDF (A4)</button>
+  </div>
+  <div class="sheet">
+      <div class="print-card">
+        <div class="card-left">
+          <div class="brand-row">
+            <svg class="dc-mark" viewBox="0 0 39 39" fill="currentColor" aria-hidden="true">
+              <path d="M33.9779,19.2825 C33.9779,16.6199 36.1386,14.4630 38.8036,14.4630 L38.8036,0 L38.5532,0 C28.9491,0 20.9849,7.0100 19.5028,16.1867 C18.0188,7.0100 10.0546,0 0.4505,0 L0.2019,0 L0.2019,14.4630 C2.8669,14.4630 5.0258,16.6199 5.0258,19.2825 C5.0258,21.9468 2.8669,24.1037 0.2019,24.1037 L0.2019,38.5675 L0.4505,38.5675 C10.0546,38.5675 18.0188,31.5567 19.5028,22.3782 C20.9849,31.5567 28.9491,38.5675 38.5532,38.5675 L38.8036,38.5675 L38.8036,24.1037 C36.1386,24.1037 33.9779,21.9468 33.9779,19.2825 Z"/>
+            </svg>
+            <span class="tag">Dale Carnegie Training</span>
+          </div>
+          <p class="label">Pesan Afirmasi Untuk</p>
+          <h2 class="name">Sukma</h2>
+          <p class="hint">Scan QR dengan kamera HP untuk membuka pesan khusus untukmu</p>
+        </div>
+        <div class="card-right">
+          <img src="QR_Sukma.png" alt="QR Code untuk Sukma" />
+          <span class="slug">?to=sukma-8k4m</span>
+        </div>
+      </div>
+      <div class="print-card">
+        <div class="card-left">
+          <div class="brand-row">
+            <svg class="dc-mark" viewBox="0 0 39 39" fill="currentColor" aria-hidden="true">
+              <path d="M33.9779,19.2825 C33.9779,16.6199 36.1386,14.4630 38.8036,14.4630 L38.8036,0 L38.5532,0 C28.9491,0 20.9849,7.0100 19.5028,16.1867 C18.0188,7.0100 10.0546,0 0.4505,0 L0.2019,0 L0.2019,14.4630 C2.8669,14.4630 5.0258,16.6199 5.0258,19.2825 C5.0258,21.9468 2.8669,24.1037 0.2019,24.1037 L0.2019,38.5675 L0.4505,38.5675 C10.0546,38.5675 18.0188,31.5567 19.5028,22.3782 C20.9849,31.5567 28.9491,38.5675 38.5532,38.5675 L38.8036,38.5675 L38.8036,24.1037 C36.1386,24.1037 33.9779,21.9468 33.9779,19.2825 Z"/>
+            </svg>
+            <span class="tag">Dale Carnegie Training</span>
+          </div>
+          <p class="label">Pesan Afirmasi Untuk</p>
+          <h2 class="name">Mia</h2>
+          <p class="hint">Scan QR dengan kamera HP untuk membuka pesan khusus untukmu</p>
+        </div>
+        <div class="card-right">
+          <img src="QR_Mia.png" alt="QR Code untuk Mia" />
+          <span class="slug">?to=mia-3p9r</span>
+        </div>
+      </div>
+      <div class="print-card">
+        <div class="card-left">
+          <div class="brand-row">
+            <svg class="dc-mark" viewBox="0 0 39 39" fill="currentColor" aria-hidden="true">
+              <path d="M33.9779,19.2825 C33.9779,16.6199 36.1386,14.4630 38.8036,14.4630 L38.8036,0 L38.5532,0 C28.9491,0 20.9849,7.0100 19.5028,16.1867 C18.0188,7.0100 10.0546,0 0.4505,0 L0.2019,0 L0.2019,14.4630 C2.8669,14.4630 5.0258,16.6199 5.0258,19.2825 C5.0258,21.9468 2.8669,24.1037 0.2019,24.1037 L0.2019,38.5675 L0.4505,38.5675 C10.0546,38.5675 18.0188,31.5567 19.5028,22.3782 C20.9849,31.5567 28.9491,38.5675 38.5532,38.5675 L38.8036,38.5675 L38.8036,24.1037 C36.1386,24.1037 33.9779,21.9468 33.9779,19.2825 Z"/>
+            </svg>
+            <span class="tag">Dale Carnegie Training</span>
+          </div>
+          <p class="label">Pesan Afirmasi Untuk</p>
+          <h2 class="name">Audrey</h2>
+          <p class="hint">Scan QR dengan kamera HP untuk membuka pesan khusus untukmu</p>
+        </div>
+        <div class="card-right">
+          <img src="QR_Audrey.png" alt="QR Code untuk Audrey" />
+          <span class="slug">?to=audrey-7x2n</span>
+        </div>
+      </div>
+      <div class="print-card">
+        <div class="card-left">
+          <div class="brand-row">
+            <svg class="dc-mark" viewBox="0 0 39 39" fill="currentColor" aria-hidden="true">
+              <path d="M33.9779,19.2825 C33.9779,16.6199 36.1386,14.4630 38.8036,14.4630 L38.8036,0 L38.5532,0 C28.9491,0 20.9849,7.0100 19.5028,16.1867 C18.0188,7.0100 10.0546,0 0.4505,0 L0.2019,0 L0.2019,14.4630 C2.8669,14.4630 5.0258,16.6199 5.0258,19.2825 C5.0258,21.9468 2.8669,24.1037 0.2019,24.1037 L0.2019,38.5675 L0.4505,38.5675 C10.0546,38.5675 18.0188,31.5567 19.5028,22.3782 C20.9849,31.5567 28.9491,38.5675 38.5532,38.5675 L38.8036,38.5675 L38.8036,24.1037 C36.1386,24.1037 33.9779,21.9468 33.9779,19.2825 Z"/>
+            </svg>
+            <span class="tag">Dale Carnegie Training</span>
+          </div>
+          <p class="label">Pesan Afirmasi Untuk</p>
+          <h2 class="name">Jojo</h2>
+          <p class="hint">Scan QR dengan kamera HP untuk membuka pesan khusus untukmu</p>
+        </div>
+        <div class="card-right">
+          <img src="QR_Jojo.png" alt="QR Code untuk Jojo" />
+          <span class="slug">?to=jojo-5v6w</span>
+        </div>
+      </div>
+      <div class="print-card">
+        <div class="card-left">
+          <div class="brand-row">
+            <svg class="dc-mark" viewBox="0 0 39 39" fill="currentColor" aria-hidden="true">
+              <path d="M33.9779,19.2825 C33.9779,16.6199 36.1386,14.4630 38.8036,14.4630 L38.8036,0 L38.5532,0 C28.9491,0 20.9849,7.0100 19.5028,16.1867 C18.0188,7.0100 10.0546,0 0.4505,0 L0.2019,0 L0.2019,14.4630 C2.8669,14.4630 5.0258,16.6199 5.0258,19.2825 C5.0258,21.9468 2.8669,24.1037 0.2019,24.1037 L0.2019,38.5675 L0.4505,38.5675 C10.0546,38.5675 18.0188,31.5567 19.5028,22.3782 C20.9849,31.5567 28.9491,38.5675 38.5532,38.5675 L38.8036,38.5675 L38.8036,24.1037 C36.1386,24.1037 33.9779,21.9468 33.9779,19.2825 Z"/>
+            </svg>
+            <span class="tag">Dale Carnegie Training</span>
+          </div>
+          <p class="label">Pesan Afirmasi Untuk</p>
+          <h2 class="name">Sinta</h2>
+          <p class="hint">Scan QR dengan kamera HP untuk membuka pesan khusus untukmu</p>
+        </div>
+        <div class="card-right">
+          <img src="QR_Sinta.png" alt="QR Code untuk Sinta" />
+          <span class="slug">?to=sinta-9t3q</span>
+        </div>
+      </div>
+      <div class="print-card">
+        <div class="card-left">
+          <div class="brand-row">
+            <svg class="dc-mark" viewBox="0 0 39 39" fill="currentColor" aria-hidden="true">
+              <path d="M33.9779,19.2825 C33.9779,16.6199 36.1386,14.4630 38.8036,14.4630 L38.8036,0 L38.5532,0 C28.9491,0 20.9849,7.0100 19.5028,16.1867 C18.0188,7.0100 10.0546,0 0.4505,0 L0.2019,0 L0.2019,14.4630 C2.8669,14.4630 5.0258,16.6199 5.0258,19.2825 C5.0258,21.9468 2.8669,24.1037 0.2019,24.1037 L0.2019,38.5675 L0.4505,38.5675 C10.0546,38.5675 18.0188,31.5567 19.5028,22.3782 C20.9849,31.5567 28.9491,38.5675 38.5532,38.5675 L38.8036,38.5675 L38.8036,24.1037 C36.1386,24.1037 33.9779,21.9468 33.9779,19.2825 Z"/>
+            </svg>
+            <span class="tag">Dale Carnegie Training</span>
+          </div>
+          <p class="label">Pesan Afirmasi Untuk</p>
+          <h2 class="name">Reza</h2>
+          <p class="hint">Scan QR dengan kamera HP untuk membuka pesan khusus untukmu</p>
+        </div>
+        <div class="card-right">
+          <img src="QR_Reza.png" alt="QR Code untuk Reza" />
+          <span class="slug">?to=reza-4d8j</span>
+        </div>
+      </div>
+  </div>
+</body>
+</html>

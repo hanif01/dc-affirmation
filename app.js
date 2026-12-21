@@ -264,27 +264,42 @@
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const colors = ["#ebd19a", "#c8a056", "#faf6ee", "#d9b672", "#9fb8de"];
-    const count = width < 640 ? 46 : 72;
+    const colors = ["#ff4fa3", "#c084fc", "#ffd28a", "#ff7a59", "#67e8f9", "#ffffff"];
+    const count = width < 640 ? 54 : 86;
+    const shapes = ["rect", "circle", "star"];
     const particles = Array.from({ length: count }, () => {
-      const angle = (Math.random() * Math.PI * 0.8) + Math.PI * 1.1;
-      const speed = 3.5 + Math.random() * 6.5;
+      const angle = (Math.random() * Math.PI * 0.85) + Math.PI * 1.075;
+      const speed = 4 + Math.random() * 7.2;
       return {
-        x: width * (0.2 + Math.random() * 0.6),
-        y: height * 0.45,
+        x: width * (0.18 + Math.random() * 0.64),
+        y: height * 0.44,
         vx: Math.cos(angle) * speed * (Math.random() > 0.5 ? 1 : -1),
-        vy: -Math.abs(Math.sin(angle) * speed) - 1.5,
-        size: 4 + Math.random() * 5,
+        vy: -Math.abs(Math.sin(angle) * speed) - 1.8,
+        size: 5 + Math.random() * 6,
         rotation: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.2,
+        vRot: (Math.random() - 0.5) * 0.24,
         color: colors[Math.floor(Math.random() * colors.length)],
         alpha: 1,
-        shape: Math.random() > 0.35 ? "rect" : "circle",
+        shape: shapes[Math.floor(Math.random() * shapes.length)],
       };
     });
 
     const startTime = performance.now();
-    const duration = 2200;
+    const duration = 2400;
+
+    function drawSparkle(c, r) {
+      c.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r : r * 0.34;
+        const a = (i * Math.PI) / 4;
+        const px = Math.cos(a) * rad;
+        const py = Math.sin(a) * rad;
+        if (i === 0) c.moveTo(px, py);
+        else c.lineTo(px, py);
+      }
+      c.closePath();
+      c.fill();
+    }
 
     function tick(now) {
       const elapsed = now - startTime;
@@ -310,7 +325,9 @@
           ctx.rotate(p.rotation);
           ctx.fillStyle = p.color;
           if (p.shape === "rect") {
-            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.56);
+          } else if (p.shape === "star") {
+            drawSparkle(ctx, p.size * 0.72);
           } else {
             ctx.beginPath();
             ctx.arc(0, 0, p.size / 2.4, 0, Math.PI * 2);

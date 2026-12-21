@@ -38,6 +38,7 @@
     letterNickname: document.getElementById("letter-nickname"),
     letterHeadline: document.getElementById("letter-headline"),
     letterBody: document.getElementById("letter-body"),
+    letterClosing: document.getElementById("letter-closing"),
     senderName: document.getElementById("sender-name"),
     senderRole: document.getElementById("sender-role"),
     senderGroup: document.getElementById("sender-group"),
@@ -132,6 +133,9 @@
 
     el.cardBrand.textContent = brand;
     el.letterDate.textContent = date;
+    if (el.letterClosing) {
+      el.letterClosing.textContent = ev.closing || "Dengan apresiasi hangat,";
+    }
     el.senderName.textContent = ev.senderName || "";
     el.senderRole.textContent = ev.senderRole || "";
     el.senderGroup.textContent = groupName;
@@ -211,6 +215,11 @@
       p.textContent = text;
       el.letterBody.appendChild(p);
     });
+
+    if (el.letterClosing) {
+      el.letterClosing.textContent =
+        member.closing || config.event?.closing || "Dengan apresiasi hangat,";
+    }
 
     setStage("cover");
   }
@@ -377,11 +386,19 @@
 
     el.btnCopyQuote?.addEventListener("click", async () => {
       if (!activeMember) return;
+      const closingLine = activeMember.closing || config.event?.closing || "";
+      const signatureBlock = [
+        closingLine,
+        `— ${config.event?.senderName || ""} (${config.event?.groupName || ""})`,
+      ]
+        .filter(Boolean)
+        .join("\n");
+
       const textToCopy = [
         `Untuk ${activeMember.name}`,
         activeMember.headline ? `"${activeMember.headline}"` : "",
         ...(activeMember.paragraphs || []),
-        `— ${config.event?.senderName || ""} (${config.event?.groupName || ""})`,
+        signatureBlock,
       ]
         .filter(Boolean)
         .join("\n\n");

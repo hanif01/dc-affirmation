@@ -25,8 +25,9 @@ window.CARD_CONFIG = {
     subtitle: "Personal Affirmation Note",
     groupName: "Kelompok Kita • Dale Carnegie",
     date: "Desember 2026",
-    senderName: "Nama Pengirim",
+    senderName: "Mahendra",
     senderRole: "Rekan Satu Kelompokmu",
+    closing: "Salam hangat anti-kaku penuh energi baik,",
   },
 
   /**
@@ -41,19 +42,21 @@ window.CARD_CONFIG = {
       photo: "", // Opsional: isi "assets/sukma.jpg" jika ingin pakai foto
       badge: "Sang Pencair Suasana",
       headline:
-        "Kehadiranmu selalu punya cara alami untuk membuat ruangan yang tegang jadi terasa jauh lebih hangat dan cair.",
+        "Begitu suasana sedikit mulai tegang, satu celetukan fresh darimu langsung bikin satu ruangan kembali cair dan hangat.",
       paragraphs: [
-        "Selama sesi pelatihan Dale Carnegie ini, satu hal hebat yang paling terasa darimu adalah betapa mudahnya kamu mencairkan suasana. Di saat situasi training sedang terasa cukup tegang atau serius, selalu ada saja celetukan-celetukan lucumu yang datang di momen yang tepat.",
-        "Mungkin terlihat sederhana, tapi kemampuanmu itu berdampak besar buat kami semua. Tawa ringan yang kamu bawa bikin suasana belajar jadi lebih santai, pikiran lebih terbuka, dan setiap orang merasa lebih nyaman untuk berani berbicara dan berekspresi.",
-        "Terima kasih ya, Sukma, sudah membawa keceriaan dan kehangatan di setiap pertemuan kita. Terus pertahankan karaktermu yang hangat dan menyenangkan ini—di lingkungan mana pun nanti, kehadiranmu pasti selalu bikin suasana jadi lebih hidup!"
+        "Selama sesi pelatihan Dale Carnegie ini, hal hebat yang paling terasa darimu adalah betapa mudahnya kamu mencairkan suasana. Setiap kali situasi mulai sedikit tegang atau terlalu serius, selalu ada saja celetukan lucumu dengan candaan yang fresh—datang di momen yang pas dan nggak pernah terasa dipaksakan.",
+        "Mungkin terlihat sederhana, tapi dampak kemampuanmu itu besar banget buat kami semua. Candaan segarmu bikin suasana belajar langsung lebih santai, pikiran lebih terbuka, dan teman-teman pun merasa lebih nyaman untuk berani berbicara dan berekspresi.",
+        "Terima kasih ya, Sukma, sudah membawa keceriaan dan kehangatan di setiap pertemuan kita. Terus pertahankan bakat alamimu yang seru dan menyenangkan ini—di lingkungan mana pun kamu berada nanti, kehadiranmu pasti selalu jadi penyegar yang bikin semua orang betah!"
       ],
       strengths: [
-        "Pencair Suasana",
-        "Humoris & Spontan",
-        "Pembawa Energi Hangat"
+        "Mudah Mencairkan Suasana",
+        "Candaan Selalu Fresh",
+        "Spontan & Hangat"
       ],
       closingQuote:
-        "Satu celetukan tulus yang mengundang tawa adalah cara paling indah untuk menghangatkan satu ruangan."
+        "Satu celetukan lucu yang fresh di momen yang pas adalah cara paling elegan untuk mencairkan suasana yang tegang.",
+      closing:
+        "Salam anti-tegang dari penonton setia celetukan fresh-mu,"
     },
 
     "mia-3p9r": {

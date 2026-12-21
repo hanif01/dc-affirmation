@@ -129,7 +129,7 @@ window.CARD_CONFIG = {
       name: "Sinta",
       nickname: "Sinta",
       initials: "S",
-      photo: "assets/sinta.jpg",
+      photo: "assets/sinta.jpg?v=2",
       badge: "Lorem Trait Sinta",
       headline:
         "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum.",

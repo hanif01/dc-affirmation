@@ -933,6 +933,7 @@ body.has-demo-bar .envelope-card {
 
 /* Action Bar Bawah Surat */
 .letter-actions {
+  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1165,15 +1166,18 @@ body.has-demo-bar .envelope-card {
   .folio {
     max-width: min(1100px, 92vw);
     grid-template-columns: minmax(310px, 0.84fr) minmax(440px, 1.16fr);
-    min-height: min(640px, calc(100dvh - 120px));
-    max-height: min(760px, calc(100dvh - 96px));
+    grid-template-rows: minmax(0, 1fr);
+    height: min(740px, calc(100dvh - 96px));
+    min-height: min(560px, calc(100dvh - 96px));
   }
 
   body.has-demo-bar .folio {
-    max-height: min(720px, calc(100dvh - 140px));
+    height: min(700px, calc(100dvh - 144px));
+    min-height: min(520px, calc(100dvh - 144px));
   }
 
   .folio-cover {
+    min-height: 0;
     justify-content: space-between;
     padding: clamp(24px, 3.6vh, 38px) 32px;
     border-right: 1px solid rgba(255, 168, 220, 0.22);
@@ -1183,10 +1187,13 @@ body.has-demo-bar .envelope-card {
   }
 
   .folio-letter {
+    min-height: 0;
     overflow: hidden;
   }
 
   .letter-scroll {
+    min-height: 0;
+    flex: 1 1 auto;
     overflow-y: auto;
     padding: clamp(26px, 4vh, 40px) 44px 28px;
     scrollbar-width: thin;

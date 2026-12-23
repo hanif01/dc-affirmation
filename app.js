@@ -142,7 +142,7 @@
     const date = ev.date || "";
 
     el.coverBrand.textContent = brand;
-    el.coverSubtitle.textContent = subtitle;
+    if (el.coverSubtitle) el.coverSubtitle.textContent = subtitle;
     el.coverMeta.textContent = groupName;
 
     el.cardBrand.textContent = brand;
@@ -495,7 +495,7 @@
       `Hey y'all! Ada pesan spesial buat ${who}!`,
       "For all time. Always! ✦",
       `Timeline ${who} terdeteksi penuh energi positif!`,
-      "Klik tombol oranye untuk buka berkasnya ya!",
+      "Klik tombol Press Here untuk buka berkasnya ya!",
     ];
   }
 

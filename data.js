@@ -5,7 +5,6 @@
  * 1 repository GitHub Pages ini otomatis melayani halaman personal yang
  * berbeda untuk setiap anggota lewat kode unik di URL (?to=kode-unik).
  *
- * Nanti kamu tinggal ganti teks Lorem Ipsum di bawah dengan ucapan aslimu.
  * Sebelum QR Code dibagikan, ubah `demoMode: true` menjadi `demoMode: false`
  * agar panel preview di bawah layar hilang.
  * =========================================================================
@@ -22,7 +21,7 @@ window.CARD_CONFIG = {
   /** Informasi umum acara & pengirim */
   event: {
     brand: "Dale Carnegie Training",
-    subtitle: "Personal Affirmation Note",
+    subtitle: "",
     groupName: "Kelompok Kita • Dale Carnegie",
     date: "Desember 2026",
     senderName: "Mahendra",
@@ -40,21 +39,20 @@ window.CARD_CONFIG = {
       nickname: "Sukma",
       initials: "S",
       photo: "assets/sukma.jpg",
-      badge: "Sang Pencair Suasana",
+      badge: "Pencair Suasana",
       headline:
-        "Begitu suasana sedikit mulai tegang, satu celetukan fresh darimu langsung bikin satu ruangan kembali cair dan hangat.",
+        "Satu celetukan fresh darimu pas suasana mulai tegang selalu ampuh bikin ruangan kembali cair.",
       paragraphs: [
-        "Selama sesi pelatihan Dale Carnegie ini, hal hebat yang paling terasa darimu adalah betapa mudahnya kamu mencairkan suasana. Setiap kali situasi mulai sedikit tegang atau terlalu serius, selalu ada saja celetukan lucumu dengan candaan yang fresh—datang di momen yang pas dan nggak pernah terasa dipaksakan.",
-        "Mungkin terlihat sederhana, tapi dampak kemampuanmu itu besar banget buat kami semua. Candaan segarmu bikin suasana belajar langsung lebih santai, pikiran lebih terbuka, dan teman-teman pun merasa lebih nyaman untuk berani berbicara dan berekspresi.",
-        "Terima kasih ya, Sukma, sudah membawa keceriaan dan kehangatan di setiap pertemuan kita. Terus pertahankan bakat alamimu yang seru dan menyenangkan ini—di lingkungan mana pun kamu berada nanti, kehadiranmu pasti selalu jadi penyegar yang bikin semua orang betah!"
+        "Hal yang paling terasa darimu selama sesi Dale Carnegie ini adalah betapa mudahnya kamu mencairkan suasana. Setiap kali kelas mulai terasa sedikit tegang, ada saja celetukan lucumu dengan candaan yang fresh dan pas timing-nya.",
+        "Hal simpel seperti itu ternyata ngebantu banget—suasana belajar jadi lebih santai dan teman-teman ikut lebih nyaman buat ngobrol maupun tampil. Terima kasih ya sudah bawa energi santai itu di kelompok kita!"
       ],
       strengths: [
         "Mudah Mencairkan Suasana",
-        "Candaan Selalu Fresh",
-        "Spontan & Hangat"
+        "Candaan Fresh",
+        "Timing Pas"
       ],
       closingQuote:
-        "Satu celetukan lucu yang fresh di momen yang pas adalah cara paling elegan untuk mencairkan suasana yang tegang.",
+        "Suasana tegang paling cepat cair lewat satu celetukan yang pas.",
       closing:
         "Salam anti-tegang dari penonton setia celetukan fresh-mu,"
     },
@@ -64,21 +62,22 @@ window.CARD_CONFIG = {
       nickname: "Mia",
       initials: "M",
       photo: "assets/mia.jpg",
-      badge: "Lorem Trait Mia",
+      badge: "Tegas & Berimbang",
       headline:
-        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
+        "Berani bersikap tegas sambil tetap menjaga keseimbangan antara rekan kerja dan kepentingan organisasi.",
       paragraphs: [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.",
-        "Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.",
-        "Curabitur sodales ligula in libero. Sed dignissim lacinia nunc. Teruslah bertumbuh dan membawa dampak positif di mana pun kamu berada!"
+        "Hal hebat darimu adalah sikap tegasmu. Sebagai HR, peran itu jelas nggak ringan karena kamu harus terus menyeimbangkan antara menjaga hubungan baik dengan rekan kerja sekaligus memastikan kepentingan organisasi tetap berjalan.",
+        "Ketegasan yang dibarengi objektivitas seperti itu bikin keputusan jadi lebih jelas dan adil untuk semua pihak. Salut sama caramu berdiri di tengah dengan kepala dingin!"
       ],
       strengths: [
-        "Warm Empathy",
-        "Thoughtful Leader",
-        "Steady Presence"
+        "Tegas",
+        "Objektif & Adil",
+        "Menjaga Keseimbangan"
       ],
       closingQuote:
-        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+        "Ketegasan yang berimbang menjaga kepercayaan rekan kerja sekaligus arah organisasi.",
+      closing:
+        "Salam tertib dari karyawan yang berusaha hadir tepat waktu sebelum dipanggil HR,"
     },
 
     "audrey-7x2n": {
@@ -86,21 +85,22 @@ window.CARD_CONFIG = {
       nickname: "Audrey",
       initials: "A",
       photo: "assets/audrey.jpg",
-      badge: "Lorem Trait Audrey",
+      badge: "People Management",
       headline:
-        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.",
+        "Mengatur jadwal live untuk tim yang tidak sedikit butuh ketelitian dan koordinasi yang matang.",
       paragraphs: [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec ante. Sed lacinia, urna non tincidunt mattis, tortor neque adipiscing diam, a cursus ipsum ante quis turpis.",
-        "Nulla facilisi. Ut fringilla. Suspendisse potenti. Nunc feugiat mi a tellus consequat imperdiet. Vestibulum sapien. Proin quam.",
-        "Sed lectus. Integer euismod lacus luctus magna. Semoga semangat dan langkahmu ke depan selalu penuh keberanian!"
+        "Hal hebat darimu adalah kemampuan people management-mu. Kelihatan nyata dari caramu mengelola jadwal live tim dengan jumlah orang yang nggak sedikit—semua tetap bisa terkoordinasi dengan rapi.",
+        "Menyelaraskan jadwal banyak orang dengan kebutuhan yang beda-beda itu butuh kesabaran dan komunikasi yang jernih. Kamu bisa pegang peran itu dengan baik, keren banget!"
       ],
       strengths: [
-        "Creative Spark",
-        "Team Motivator",
-        "Genuine Kindness"
+        "People Management",
+        "Koordinasi Tim",
+        "Komunikasi Rapi"
       ],
       closingQuote:
-        "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt."
+        "Mengatur banyak orang supaya berjalan searah adalah seni koordinasi yang tidak sederhana.",
+      closing:
+        "Salam kompak dari orang yang atur jadwal tidur sendiri saja masih sering meleset,"
     },
 
     "jojo-5v6w": {
@@ -108,21 +108,22 @@ window.CARD_CONFIG = {
       nickname: "Jojo",
       initials: "J",
       photo: "assets/jojo.jpg",
-      badge: "Lorem Trait Jojo",
+      badge: "Pekerja Keras",
       headline:
-        "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+        "Komitmenmu terlihat nyata—bahkan saat harus lembur berminggu-minggu tanpa hari libur.",
       paragraphs: [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
-        "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
-        "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet. Terima kasih atas semua energi baik yang kamu bagikan ke kelompok kita!"
+        "Hal yang paling menonjol darimu adalah etos kerjamu sebagai pekerja keras. Buktinya jelas: kamu tetap berkomitmen menjalani lembur berminggu-minggu tanpa hari libur demi menyelesaikan tanggung jawabmu.",
+        "Dedikasi dan daya tahan seperti itu nggak gampang dijaga. Salut sama totalitasmu, Jo—tapi jangan lupa tetap selipkan waktu istirahat juga ya biar tenaganya awet terus!"
       ],
       strengths: [
-        "Great Communicator",
-        "Problem Solver",
-        "Uplifting Spirit"
+        "Pekerja Keras",
+        "Dedikasi Tinggi",
+        "Tanggung Jawab"
       ],
       closingQuote:
-        "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."
+        "Totalitas paling jujur terlihat saat tetap berdiri menyelesaikan tugas di hari-hari terberat.",
+      closing:
+        "Salam hormat dari sesama pejuang deadline (tolong sesekali libur ya, Jo!),"
     },
 
     "sinta-9t3q": {
@@ -130,43 +131,45 @@ window.CARD_CONFIG = {
       nickname: "Sinta",
       initials: "S",
       photo: "assets/sinta.jpg?v=2",
-      badge: "Lorem Trait Sinta",
+      badge: "Fokus Satu Tujuan",
       headline:
-        "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum.",
+        "Menuntaskan kuliah di tengah padatnya pekerjaan membuktikan seberapa kuat fokusmu pada tujuan.",
       paragraphs: [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti.",
-        "Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat.",
-        "Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet. Terus bersinar dengan ketulusan dan ketenanganmu!"
+        "Hal hebat darimu adalah kemampuanmu untuk tetap fokus pada satu tujuan. Terbukti banget dari perjalananmu menyelesaikan kuliah sampai tuntas, padahal di saat yang sama jadwal pekerjaan juga lagi padat-padatnya.",
+        "Membagi tenaga dan pikiran antara kerja dan kuliah itu jelas bukan hal mudah, tapi kamu tetap jalan terus sampai selesai. Konsistensimu ini patut banget diacungi jempol!"
       ],
       strengths: [
-        "Sincere Care",
-        "Calm Confidence",
-        "Inspiring Focus"
+        "Fokus Satu Tujuan",
+        "Konsisten",
+        "Tangguh Bagi Waktu"
       ],
       closingQuote:
-        "Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit."
+        "Jadwal padat boleh datang, tapi tujuan yang jelas tetap bisa sampai garis finis.",
+      closing:
+        "Salam salut dari rekan yang lihat tugas numpuk sedikit saja sudah pengen rebahan,"
     },
 
     "reza-4d8j": {
       name: "Reza",
-      nickname: "Reza",
+      nickname: "Bu Reza",
       initials: "R",
       photo: "assets/reza.jpg",
-      badge: "Lorem Trait Reza",
+      badge: "Tenang di Bawah Tekanan",
       headline:
-        "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur.",
+        "Diminta maju mendadak di depan kelas pun, kamu tetap bisa tampil dengan tenang dan terkendali.",
       paragraphs: [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum.",
-        "Ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "Mauris blandit aliquet elit, eget tincidunt nibh pulvinar a. Semoga semua target dan impian besar yang kamu bangun segera tercapai!"
+        "Hal hebat yang paling kelihatan darimu di kelas adalah ketenanganmu saat berada di bawah tekanan. Kelihatan jelas waktu kamu diminta jadi contoh dadakan di depan kelas—bukannya panik, kamu malah tetap santai dan bisa langsung mengalir.",
+        "Nggak semua orang bisa langsung siap di momen serba mendadak seperti itu. Ketenanganmu itu bikin situasi yang harusnya bikin deg-degan jadi terasa jauh lebih terkendali. Keren banget!"
       ],
       strengths: [
-        "Bold Initiative",
-        "Supportive Teammate",
-        "Growth Mindset"
+        "Tenang di Bawah Tekanan",
+        "Sigap Saat Dadakan",
+        "Pembawaan Kalem"
       ],
       closingQuote:
-        "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil."
+        "Ketenangan adalah cara paling elegan menghadapi momen yang datang tanpa aba-aba.",
+      closing:
+        "Salam santai dari tim yang kalau ditunjuk dadakan langsung pura-pura cari pulpen,"
     }
   }
 };

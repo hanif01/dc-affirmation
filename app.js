@@ -1,6 +1,6 @@
 /**
- * Logika routing personal (?to=kode), animasi buka amplop,
- * partikel konfeti ringan, dan panel preview demo.
+ * Logika routing personal (?to=kode), intro TV CRT menyala,
+ * animasi Miss Minutes jalan-jalan random di layar, dan panel preview demo.
  */
 (function () {
   "use strict";
@@ -54,21 +54,27 @@
     nfBrand: document.getElementById("nf-brand"),
     nfMeta: document.getElementById("nf-meta"),
 
-    // Demo bar, Miss Minutes & Toast
+    // Demo bar, Miss Minutes, CRT overlay & Toast
     demoBar: document.getElementById("demo-bar"),
     demoSelect: document.getElementById("demo-select"),
     demoCopyUrl: document.getElementById("demo-copy-url"),
+    crtOverlay: document.getElementById("crt-boot-overlay"),
     missWidget: document.getElementById("miss-minutes-widget"),
     missBtn: document.getElementById("miss-minutes-btn"),
     missBubble: document.getElementById("miss-bubble"),
     toast: document.getElementById("toast"),
-    confettiCanvas: document.getElementById("confetti-canvas"),
   };
 
   let activeSlug = null;
   let activeMember = null;
   let toastTimer = null;
+  let crtTimer = null;
   let missBubbleTimer = null;
+  let missRoamTimer = null;
+  let missWalkEndTimer = null;
+  let missClickPauseTimer = null;
+  let missPaused = false;
+  let missPos = { x: 0, y: 0 };
   let missLineIndex = 0;
 
   function computeInitials(name, fallback) {
@@ -253,103 +259,157 @@
   }
 
   /* ------------------------------------------------------------------------
-     Partikel Konfeti Emas Ringan saat Kartu Dibuka
+     Efek TV CRT Menyala (Initial Boot & Channel Switch)
      ------------------------------------------------------------------------ */
-  function launchConfetti() {
+  function triggerCrtEffect(mode) {
+    if (!el.crtOverlay) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.crtOverlay.classList.remove("is-booting", "is-switching");
+      return;
+    }
+
+    clearTimeout(crtTimer);
+    el.crtOverlay.classList.remove("is-booting", "is-switching");
+    void el.crtOverlay.offsetWidth;
+
+    const className = mode === "boot" ? "is-booting" : "is-switching";
+    const duration = mode === "boot" ? 1200 : 560;
+    el.crtOverlay.classList.add(className);
+
+    crtTimer = setTimeout(() => {
+      el.crtOverlay.classList.remove("is-booting", "is-switching");
+    }, duration);
+  }
+
+  /* ------------------------------------------------------------------------
+     Animasi Miss Minutes Jalan-Jalan Random di Layar
+     ------------------------------------------------------------------------ */
+  function getMissBounds() {
+    const widget = el.missWidget;
+    const w = widget ? widget.offsetWidth || 120 : 120;
+    const h = widget ? widget.offsetHeight || 136 : 136;
+    const padX = 14;
+    const padTop = 18;
+    const padBottom = document.body.classList.contains("has-demo-bar") ? 88 : 20;
+
+    return {
+      minX: padX,
+      maxX: Math.max(padX, window.innerWidth - w - padX),
+      minY: padTop,
+      maxY: Math.max(padTop, window.innerHeight - h - padBottom),
+      w,
+      h,
+    };
+  }
+
+  function updateMissBubblePlacement(x, y) {
+    if (!el.missWidget) return;
+    const bounds = getMissBounds();
+    const centerX = x + bounds.w / 2;
+
+    // Jika Miss Minutes di sisi kiri layar, balon mengarah ke kanan; jika di kanan, mengarah ke kiri
+    el.missWidget.classList.toggle("bubble-right", centerX < window.innerWidth * 0.5);
+    // Jika dekat tepi atas layar, balon muncul di bawah tubuhnya agar tak terpotong
+    el.missWidget.classList.toggle("bubble-bottom", y < 96);
+  }
+
+  function setMissPosition(x, y, durationMs) {
+    if (!el.missWidget) return;
+    if (durationMs > 0) {
+      el.missWidget.style.transition = `transform ${durationMs}ms cubic-bezier(0.37, 0.08, 0.25, 1)`;
+    } else {
+      el.missWidget.style.transition = "none";
+    }
+    el.missWidget.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+    missPos = { x, y };
+    updateMissBubblePlacement(x, y);
+  }
+
+  function pickNextMissTarget() {
+    const b = getMissBounds();
+    const spanX = Math.max(1, b.maxX - b.minX);
+    const spanY = Math.max(1, b.maxY - b.minY);
+
+    // Cari titik tujuan yang cukup jauh dari posisi sekarang supaya terlihat benar-benar berkeliling
+    let best = { x: b.minX + Math.random() * spanX, y: b.minY + Math.random() * spanY };
+    let bestDist = 0;
+
+    for (let i = 0; i < 6; i++) {
+      let tx = b.minX + Math.random() * spanX;
+      let ty = b.minY + Math.random() * spanY;
+
+      // Di layar lebar desktop, cenderung memilih area pinggir/sekeliling kartu agar tetap estetik
+      if (window.innerWidth >= 960 && Math.random() < 0.68) {
+        const edge = Math.floor(Math.random() * 4);
+        if (edge === 0) tx = b.minX + Math.random() * Math.min(200, spanX * 0.26);
+        else if (edge === 1) tx = b.maxX - Math.random() * Math.min(200, spanX * 0.26);
+        else if (edge === 2) ty = b.minY + Math.random() * Math.min(130, spanY * 0.22);
+        else ty = b.maxY - Math.random() * Math.min(130, spanY * 0.22);
+      }
+
+      const dist = Math.hypot(tx - missPos.x, ty - missPos.y);
+      if (dist > bestDist) {
+        bestDist = dist;
+        best = { x: tx, y: ty };
+      }
+    }
+
+    return best;
+  }
+
+  function scheduleNextMissRoam(delayMs) {
+    clearTimeout(missRoamTimer);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const canvas = el.confettiCanvas;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    missRoamTimer = setTimeout(() => {
+      if (!el.missWidget) return;
+      if (missPaused) {
+        scheduleNextMissRoam(1200);
+        return;
+      }
 
-    const colors = ["#ff8a1f", "#ffb347", "#ff621f", "#ffe0a3", "#f6ebd4", "#d94e28"];
-    const count = width < 640 ? 54 : 86;
-    const shapes = ["rect", "circle", "star"];
-    const particles = Array.from({ length: count }, () => {
-      const angle = (Math.random() * Math.PI * 0.85) + Math.PI * 1.075;
-      const speed = 4 + Math.random() * 7.2;
-      return {
-        x: width * (0.18 + Math.random() * 0.64),
-        y: height * 0.44,
-        vx: Math.cos(angle) * speed * (Math.random() > 0.5 ? 1 : -1),
-        vy: -Math.abs(Math.sin(angle) * speed) - 1.8,
-        size: 5 + Math.random() * 6,
-        rotation: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.24,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        alpha: 1,
-        shape: shapes[Math.floor(Math.random() * shapes.length)],
-      };
+      const target = pickNextMissTarget();
+      const dist = Math.hypot(target.x - missPos.x, target.y - missPos.y);
+      // Kecepatan jalan santai ~115-150px/detik (durasi 2.2s - 5.2s)
+      const durationMs = Math.min(5200, Math.max(2200, Math.round((dist / 130) * 1000)));
+
+      // Arahkan karakter sesuai arah jalan
+      el.missWidget.classList.toggle("is-facing-left", target.x < missPos.x);
+      el.missWidget.classList.add("is-walking");
+      setMissPosition(target.x, target.y, durationMs);
+
+      clearTimeout(missWalkEndTimer);
+      missWalkEndTimer = setTimeout(() => {
+        el.missWidget?.classList.remove("is-walking");
+        // Istirahat melambai sebentar 1.8 - 3.6 detik sebelum jalan lagi
+        const restMs = 1800 + Math.random() * 1800;
+        scheduleNextMissRoam(restMs);
+      }, durationMs);
+    }, delayMs);
+  }
+
+  function initMissMinutesRoaming() {
+    if (!el.missWidget) return;
+    const b = getMissBounds();
+    const startX = b.maxX - (window.innerWidth >= 960 ? 16 : 4);
+    const startY = window.innerWidth >= 960 ? b.maxY - 12 : b.minY + 4;
+    setMissPosition(startX, startY, 0);
+
+    el.missBtn?.addEventListener("mouseenter", () => {
+      missPaused = true;
+    });
+    el.missBtn?.addEventListener("mouseleave", () => {
+      missPaused = false;
     });
 
-    const startTime = performance.now();
-    const duration = 2400;
+    window.addEventListener("resize", () => {
+      const nb = getMissBounds();
+      const clampedX = Math.min(nb.maxX, Math.max(nb.minX, missPos.x));
+      const clampedY = Math.min(nb.maxY, Math.max(nb.minY, missPos.y));
+      setMissPosition(clampedX, clampedY, 300);
+    });
 
-    function drawSparkle(c, r) {
-      c.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const rad = i % 2 === 0 ? r : r * 0.34;
-        const a = (i * Math.PI) / 4;
-        const px = Math.cos(a) * rad;
-        const py = Math.sin(a) * rad;
-        if (i === 0) c.moveTo(px, py);
-        else c.lineTo(px, py);
-      }
-      c.closePath();
-      c.fill();
-    }
-
-    function tick(now) {
-      const elapsed = now - startTime;
-      ctx.clearRect(0, 0, width, height);
-
-      let alive = false;
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.16; // gravitasi halus
-        p.vx *= 0.99;
-        p.rotation += p.vRot;
-
-        if (elapsed > duration * 0.55) {
-          p.alpha = Math.max(0, 1 - (elapsed - duration * 0.55) / (duration * 0.45));
-        }
-
-        if (p.alpha > 0.02 && p.y < height + 30) {
-          alive = true;
-          ctx.save();
-          ctx.globalAlpha = p.alpha;
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rotation);
-          ctx.fillStyle = p.color;
-          if (p.shape === "rect") {
-            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.56);
-          } else if (p.shape === "star") {
-            drawSparkle(ctx, p.size * 0.72);
-          } else {
-            ctx.beginPath();
-            ctx.arc(0, 0, p.size / 2.4, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-      }
-
-      if (alive && elapsed < duration + 200) {
-        requestAnimationFrame(tick);
-      } else {
-        ctx.clearRect(0, 0, width, height);
-      }
-    }
-
-    requestAnimationFrame(tick);
+    scheduleNextMissRoam(1900);
   }
 
   /* ------------------------------------------------------------------------
@@ -444,13 +504,14 @@
      ------------------------------------------------------------------------ */
   function bindEvents() {
     el.btnOpen?.addEventListener("click", () => {
+      triggerCrtEffect("switch");
       setStage("card");
-      launchConfetti();
       const who = activeMember?.nickname || activeMember?.name || "kamu";
       showMissBubble(`Selamat membaca, ${who}! For all time. Always! ✦`, 3200);
     });
 
     el.btnClose?.addEventListener("click", () => {
+      triggerCrtEffect("switch");
       setStage("cover");
     });
 
@@ -462,6 +523,14 @@
       void el.missBtn.offsetWidth;
       el.missBtn.classList.add("is-boing");
       showMissBubble(msg, 3600);
+      // Beri jeda sejenak supaya pengguna sempat membaca sapaan sebelum Miss Minutes lanjut jalan
+      missPaused = true;
+      clearTimeout(missClickPauseTimer);
+      missClickPauseTimer = setTimeout(() => {
+        if (!el.missBtn?.matches(":hover")) {
+          missPaused = false;
+        }
+      }, 2400);
     });
 
     el.btnCopyQuote?.addEventListener("click", async () => {
@@ -512,14 +581,16 @@
 
     renderMember(slug);
     setupDemoBar(slug);
+    triggerCrtEffect("boot");
+    initMissMinutesRoaming();
 
-    // Sapaan singkat awal dari Miss Minutes setelah halaman siap
+    // Sapaan singkat awal dari Miss Minutes setelah TV CRT selesai menyala
     setTimeout(() => {
       const who = activeMember?.nickname || activeMember?.name;
       if (who) {
         showMissBubble(`Hey y'all! Ada pesan spesial buat ${who}!`, 3800);
       }
-    }, 900);
+    }, 1350);
   }
 
   if (document.readyState === "loading") {

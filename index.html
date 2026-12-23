@@ -15,7 +15,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=tva1" />
+  <link rel="stylesheet" href="styles.css?v=tva2" />
 </head>
 <body>
   <!-- Latar belakang ambien TVA (Sacred Timeline & CRT Glow) & kanvas percikan Timedoor -->
@@ -64,7 +64,12 @@
       />
     </svg>
   </div>
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Overlay Intro TV CRT Menyala (initial boot & transisi buka kartu) -->
+  <div class="crt-boot-overlay is-booting" id="crt-boot-overlay" aria-hidden="true">
+    <div class="crt-beam"></div>
+    <div class="crt-flash"></div>
+  </div>
 
   <main class="app-shell" id="app-shell">
     <!-- ================================================================
@@ -338,15 +343,18 @@
         <ellipse class="mm-shadow" cx="68" cy="147" rx="26" ry="5" fill="#ff8a1f" fill-opacity="0.28" />
 
         <g class="mm-float-group">
-          <!-- Kaki & sepatu retro -->
+          <!-- Kaki & sepatu retro (dipisah kiri/kanan agar bisa animasi jalan) -->
           <g class="mm-legs">
-            <path d="M56 108 Q54 124 51 132" stroke="#24150d" stroke-width="5.2" stroke-linecap="round" />
-            <path d="M80 108 Q82 124 85 132" stroke="#24150d" stroke-width="5.2" stroke-linecap="round" />
-            <!-- Sepatu kiri & kanan -->
-            <ellipse cx="46" cy="135" rx="10" ry="6" fill="#ff851b" stroke="#24150d" stroke-width="2.6" />
-            <ellipse cx="90" cy="135" rx="10" ry="6" fill="#ff851b" stroke="#24150d" stroke-width="2.6" />
-            <ellipse cx="44" cy="133.5" rx="3.2" ry="1.5" fill="#ffd89c" />
-            <ellipse cx="88" cy="133.5" rx="3.2" ry="1.5" fill="#ffd89c" />
+            <g class="mm-leg-left">
+              <path d="M56 108 Q54 124 51 132" stroke="#24150d" stroke-width="5.2" stroke-linecap="round" />
+              <ellipse cx="46" cy="135" rx="10" ry="6" fill="#ff851b" stroke="#24150d" stroke-width="2.6" />
+              <ellipse cx="44" cy="133.5" rx="3.2" ry="1.5" fill="#ffd89c" />
+            </g>
+            <g class="mm-leg-right">
+              <path d="M80 108 Q82 124 85 132" stroke="#24150d" stroke-width="5.2" stroke-linecap="round" />
+              <ellipse cx="90" cy="135" rx="10" ry="6" fill="#ff851b" stroke="#24150d" stroke-width="2.6" />
+              <ellipse cx="88" cy="133.5" rx="3.2" ry="1.5" fill="#ffd89c" />
+            </g>
           </g>
 
           <!-- Tangan kiri (berkacak pinggang ceria) -->
@@ -459,7 +467,7 @@
   <!-- Toast notifikasi -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=tva1"></script>
-  <script src="app.js?v=tva1"></script>
+  <script src="data.js?v=tva2"></script>
+  <script src="app.js?v=tva2"></script>
 </body>
 </html>

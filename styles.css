@@ -199,13 +199,187 @@ body {
   }
 }
 
-#confetti-canvas {
+/* --------------------------------------------------------------------------
+   Overlay Intro TV CRT Baru Nyala (Phosphor Dot -> Garis -> Layar Terbuka)
+   -------------------------------------------------------------------------- */
+.crt-boot-overlay {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 40;
+  z-index: 80;
   pointer-events: none;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  opacity: 0;
+}
+
+.crt-beam {
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(
+    ellipse at center,
+    #fffaf0 0%,
+    #ffd28a 24%,
+    #ff8a1f 58%,
+    rgba(255, 133, 27, 0.2) 85%,
+    transparent 100%
+  );
+  transform: scaleX(0.015) scaleY(0.01);
+  opacity: 0;
+  filter: blur(1px);
+}
+
+.crt-flash {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.24) 0px,
+      rgba(0, 0, 0, 0.24) 2px,
+      transparent 2px,
+      transparent 5px
+    ),
+    radial-gradient(circle at center, rgba(255, 224, 163, 0.55), rgba(255, 133, 27, 0.22) 55%, rgba(13, 10, 8, 0.85) 100%);
+  opacity: 0;
+}
+
+/* Mode 1: Boot awal saat web pertama kali dibuka */
+.crt-boot-overlay.is-booting {
+  opacity: 1;
+  animation: crtBackdropFade 1.15s var(--ease-out-expo) forwards;
+}
+
+.crt-boot-overlay.is-booting .crt-beam {
+  animation: crtBeamPowerOn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.crt-boot-overlay.is-booting .crt-flash {
+  animation: crtWarmupFlash 1.15s ease-out forwards;
+}
+
+/* Mode 2: Channel-switch / CRT pulse singkat saat klik Buka Pesan */
+.crt-boot-overlay.is-switching {
+  opacity: 1;
+  animation: crtSwitchBackdrop 0.52s ease-out forwards;
+}
+
+.crt-boot-overlay.is-switching .crt-beam {
+  animation: crtBeamSwitch 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.crt-boot-overlay.is-switching .crt-flash {
+  animation: crtSwitchFlash 0.52s ease-out forwards;
+}
+
+@keyframes crtBackdropFade {
+  0% {
+    background: #050403;
+    opacity: 1;
+  }
+  42% {
+    background: #080604;
+    opacity: 1;
+  }
+  72% {
+    background: rgba(13, 10, 8, 0.32);
+    opacity: 1;
+  }
+  100% {
+    background: transparent;
+    opacity: 0;
+  }
+}
+
+@keyframes crtBeamPowerOn {
+  0% {
+    transform: scaleX(0.012) scaleY(0.008);
+    opacity: 0;
+  }
+  14% {
+    transform: scaleX(0.035) scaleY(0.012);
+    opacity: 1;
+    filter: blur(0px) brightness(1.8);
+  }
+  36% {
+    transform: scaleX(1.04) scaleY(0.014);
+    opacity: 1;
+    filter: blur(0.5px) brightness(1.65);
+  }
+  64% {
+    transform: scaleX(1.02) scaleY(1.02);
+    opacity: 0.72;
+    filter: blur(4px) brightness(1.2);
+  }
+  100% {
+    transform: scaleX(1.05) scaleY(1.05);
+    opacity: 0;
+    filter: blur(12px) brightness(1);
+  }
+}
+
+@keyframes crtWarmupFlash {
+  0%,
+  34% {
+    opacity: 0;
+  }
+  52% {
+    opacity: 0.78;
+  }
+  70% {
+    opacity: 0.32;
+  }
+  80% {
+    opacity: 0.46;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes crtSwitchBackdrop {
+  0% {
+    background: rgba(8, 6, 4, 0.72);
+    opacity: 1;
+  }
+  45% {
+    background: rgba(13, 10, 8, 0.26);
+    opacity: 1;
+  }
+  100% {
+    background: transparent;
+    opacity: 0;
+  }
+}
+
+@keyframes crtBeamSwitch {
+  0% {
+    transform: scaleX(1.02) scaleY(0.012);
+    opacity: 0.95;
+    filter: blur(0.5px) brightness(1.6);
+  }
+  48% {
+    transform: scaleX(1.02) scaleY(1.02);
+    opacity: 0.45;
+    filter: blur(4px) brightness(1.15);
+  }
+  100% {
+    transform: scaleX(1.04) scaleY(1.04);
+    opacity: 0;
+    filter: blur(10px);
+  }
+}
+
+@keyframes crtSwitchFlash {
+  0% {
+    opacity: 0.55;
+  }
+  45% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -239,17 +413,29 @@ body.has-demo-bar .app-shell {
 }
 
 .stage.is-entering {
-  animation: stageReveal 0.62s var(--ease-out-expo) both;
+  animation: crtStagePowerOn 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-@keyframes stageReveal {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.975);
+@keyframes crtStagePowerOn {
+  0% {
+    opacity: 0.25;
+    transform: scaleX(1.03) scaleY(0.04);
+    filter: brightness(2.1) contrast(1.3);
   }
-  to {
+  32% {
+    opacity: 0.92;
+    transform: scaleX(1.01) scaleY(1.02);
+    filter: brightness(1.38) contrast(1.12);
+  }
+  58% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scaleX(1) scaleY(0.995);
+    filter: brightness(1.08) contrast(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1);
+    filter: brightness(1) contrast(1);
   }
 }
 
@@ -1100,35 +1286,33 @@ body.has-demo-bar .envelope-card {
 }
 
 /* --------------------------------------------------------------------------
-   MASKOT HOLOGRAM MISS MINUTES (MELAMBAI-LAMBAI & INTERAKTIF)
+   MASKOT HOLOGRAM MISS MINUTES (LEBIH BESAR, MELAMBAI, & JALAN-JALAN RANDOM)
    -------------------------------------------------------------------------- */
 .miss-minutes-widget {
   position: fixed;
   z-index: 35;
-  top: calc(10px + var(--safe-top));
-  right: calc(10px + var(--safe-right));
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: center;
-  gap: 8px;
+  top: 0;
+  left: 0;
+  transform: translate3d(calc(100vw - 110px), 16px, 0);
+  will-change: transform;
   pointer-events: none;
 }
 
 .miss-minutes-btn {
   pointer-events: auto;
-  width: 64px;
-  height: 72px;
+  width: 92px;
+  height: 104px;
   padding: 0;
   border: none;
   background: transparent;
   cursor: pointer;
-  filter: drop-shadow(0 6px 16px rgba(255, 133, 27, 0.45));
+  filter: drop-shadow(0 8px 20px rgba(255, 133, 27, 0.48));
   transition: transform 0.25s var(--ease-bounce), filter 0.25s ease;
 }
 
 .miss-minutes-btn:hover {
   transform: scale(1.08);
-  filter: drop-shadow(0 8px 22px rgba(255, 154, 62, 0.72));
+  filter: drop-shadow(0 10px 26px rgba(255, 154, 62, 0.78));
 }
 
 .miss-minutes-btn.is-boing {
@@ -1140,26 +1324,55 @@ body.has-demo-bar .envelope-card {
   height: 100%;
   display: block;
   overflow: visible;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+/* Menghadap kiri/kanan sesuai arah jalan tanpa membalik teks balon bicara */
+.miss-minutes-widget.is-facing-left .miss-minutes-svg {
+  transform: scaleX(-1);
 }
 
 /* Animasi mengambang hologram */
 .mm-float-group {
   transform-box: fill-box;
   transform-origin: center;
-  animation: missFloat 3.1s ease-in-out infinite;
+  animation: missFloat 3s ease-in-out infinite;
+}
+
+.miss-minutes-widget.is-walking .mm-float-group {
+  animation: missWalkBob 0.52s ease-in-out infinite;
 }
 
 .mm-shadow {
   transform-box: fill-box;
   transform-origin: center;
-  animation: missShadow 3.1s ease-in-out infinite;
+  animation: missShadow 3s ease-in-out infinite;
+}
+
+/* Animasi kaki melangkah saat sedang jalan-jalan */
+.mm-leg-left {
+  transform-box: view-box;
+  transform-origin: 56px 108px;
+}
+
+.mm-leg-right {
+  transform-box: view-box;
+  transform-origin: 80px 108px;
+}
+
+.miss-minutes-widget.is-walking .mm-leg-left {
+  animation: missStepLeft 0.48s ease-in-out infinite;
+}
+
+.miss-minutes-widget.is-walking .mm-leg-right {
+  animation: missStepRight 0.48s ease-in-out infinite;
 }
 
 /* Animasi tangan kanan melambai-lambai tepat dari bahu */
 .mm-arm-wave {
   transform-box: view-box;
   transform-origin: 102px 68px;
-  animation: missWave 1.15s ease-in-out infinite;
+  animation: missWave 1.1s ease-in-out infinite;
 }
 
 /* Animasi berkedip lembut */
@@ -1176,6 +1389,36 @@ body.has-demo-bar .envelope-card {
   }
   50% {
     transform: translateY(-7px);
+  }
+}
+
+@keyframes missWalkBob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(3deg);
+  }
+}
+
+@keyframes missStepLeft {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes missStepRight {
+  0%,
+  100% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: rotate(-16deg);
   }
 }
 
@@ -1233,27 +1476,44 @@ body.has-demo-bar .envelope-card {
   }
 }
 
+/* Balon sapaan dinamis (otomatis pindah kiri/kanan/bawah agar tak terpotong layar) */
 .miss-bubble {
-  max-width: 210px;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  width: max-content;
+  max-width: min(220px, 68vw);
   padding: 8px 12px;
   border-radius: 12px;
-  background: rgba(24, 17, 12, 0.94);
+  background: rgba(24, 17, 12, 0.95);
   border: 1.5px solid var(--amber-line);
   color: var(--amber-300);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.4;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.58);
   opacity: 0;
-  transform: translateX(8px) scale(0.94);
+  transform: translateY(6px) scale(0.94);
   transition: opacity 0.25s ease, transform 0.28s var(--ease-out-expo);
   pointer-events: none;
 }
 
-.miss-bubble.is-visible {
+.miss-minutes-widget.bubble-right .miss-bubble {
+  right: auto;
+  left: 0;
+}
+
+.miss-minutes-widget.bubble-bottom .miss-bubble {
+  bottom: auto;
+  top: calc(100% + 6px);
+  transform: translateY(-6px) scale(0.94);
+}
+
+.miss-bubble.is-visible,
+.miss-minutes-widget.bubble-bottom .miss-bubble.is-visible {
   opacity: 1;
-  transform: translateX(0) scale(1);
+  transform: translateY(0) scale(1);
 }
 
 /* --------------------------------------------------------------------------
@@ -1374,8 +1634,8 @@ body.has-demo-bar .envelope-card {
   }
 
   .miss-minutes-btn {
-    width: 76px;
-    height: 86px;
+    width: 112px;
+    height: 126px;
   }
 }
 
@@ -1435,29 +1695,15 @@ body.has-demo-bar .envelope-card {
     border-radius: 999px;
   }
 
-  /* Miss Minutes di Desktop: mengambang rapi di pojok kanan bawah */
-  .miss-minutes-widget {
-    top: auto;
-    bottom: 24px;
-    right: 26px;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-  }
-
+  /* Miss Minutes di Desktop: lebih besar & bebas jalan-jalan di layar */
   .miss-minutes-btn {
-    width: 96px;
-    height: 108px;
+    width: 138px;
+    height: 154px;
   }
 
   .miss-bubble {
-    max-width: 240px;
+    max-width: 245px;
     font-size: 0.74rem;
-    transform: translateY(8px) scale(0.95);
-  }
-
-  .miss-bubble.is-visible {
-    transform: translateY(0) scale(1);
   }
 }
 
@@ -1483,8 +1729,8 @@ body.has-demo-bar .envelope-card {
   }
 
   .miss-minutes-btn {
-    width: 82px;
-    height: 92px;
+    width: 118px;
+    height: 132px;
   }
 }
 
@@ -1572,8 +1818,8 @@ body.has-demo-bar .envelope-card {
   }
 
   .miss-minutes-btn {
-    width: 54px;
-    height: 60px;
+    width: 78px;
+    height: 88px;
   }
 }
 
@@ -1597,7 +1843,7 @@ body.has-demo-bar .envelope-card {
   }
 
   .ambient-bg,
-  #confetti-canvas,
+  .crt-boot-overlay,
   .stage-cover,
   .stage-notfound,
   .letter-actions,

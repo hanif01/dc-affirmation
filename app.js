@@ -54,10 +54,13 @@
     nfBrand: document.getElementById("nf-brand"),
     nfMeta: document.getElementById("nf-meta"),
 
-    // Demo bar & Toast
+    // Demo bar, Miss Minutes & Toast
     demoBar: document.getElementById("demo-bar"),
     demoSelect: document.getElementById("demo-select"),
     demoCopyUrl: document.getElementById("demo-copy-url"),
+    missWidget: document.getElementById("miss-minutes-widget"),
+    missBtn: document.getElementById("miss-minutes-btn"),
+    missBubble: document.getElementById("miss-bubble"),
     toast: document.getElementById("toast"),
     confettiCanvas: document.getElementById("confetti-canvas"),
   };
@@ -65,6 +68,8 @@
   let activeSlug = null;
   let activeMember = null;
   let toastTimer = null;
+  let missBubbleTimer = null;
+  let missLineIndex = 0;
 
   function computeInitials(name, fallback) {
     if (fallback && fallback.trim()) return fallback.trim().slice(0, 2).toUpperCase();
@@ -264,7 +269,7 @@
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const colors = ["#ff4fa3", "#c084fc", "#ffd28a", "#ff7a59", "#67e8f9", "#ffffff"];
+    const colors = ["#ff8a1f", "#ffb347", "#ff621f", "#ffe0a3", "#f6ebd4", "#d94e28"];
     const count = width < 640 ? 54 : 86;
     const shapes = ["rect", "circle", "star"];
     const particles = Array.from({ length: count }, () => {
@@ -412,16 +417,51 @@
   }
 
   /* ------------------------------------------------------------------------
+     Interaksi Maskot Hologram Miss Minutes
+     ------------------------------------------------------------------------ */
+  function showMissBubble(text, durationMs = 3400) {
+    if (!el.missBubble) return;
+    el.missBubble.textContent = text;
+    el.missBubble.classList.add("is-visible");
+    clearTimeout(missBubbleTimer);
+    missBubbleTimer = setTimeout(() => {
+      el.missBubble.classList.remove("is-visible");
+    }, durationMs);
+  }
+
+  function getMissLines() {
+    const who = activeMember?.nickname || activeMember?.name || "kamu";
+    return [
+      `Hey y'all! Ada pesan spesial buat ${who}!`,
+      "For all time. Always! ✦",
+      `Timeline ${who} terdeteksi penuh energi positif!`,
+      "Klik tombol oranye untuk buka berkasnya ya!",
+    ];
+  }
+
+  /* ------------------------------------------------------------------------
      Event Listeners Tombol Interaksi
      ------------------------------------------------------------------------ */
   function bindEvents() {
     el.btnOpen?.addEventListener("click", () => {
       setStage("card");
       launchConfetti();
+      const who = activeMember?.nickname || activeMember?.name || "kamu";
+      showMissBubble(`Selamat membaca, ${who}! For all time. Always! ✦`, 3200);
     });
 
     el.btnClose?.addEventListener("click", () => {
       setStage("cover");
+    });
+
+    el.missBtn?.addEventListener("click", () => {
+      const lines = getMissLines();
+      const msg = lines[missLineIndex % lines.length];
+      missLineIndex += 1;
+      el.missBtn.classList.remove("is-boing");
+      void el.missBtn.offsetWidth;
+      el.missBtn.classList.add("is-boing");
+      showMissBubble(msg, 3600);
     });
 
     el.btnCopyQuote?.addEventListener("click", async () => {
@@ -472,6 +512,14 @@
 
     renderMember(slug);
     setupDemoBar(slug);
+
+    // Sapaan singkat awal dari Miss Minutes setelah halaman siap
+    setTimeout(() => {
+      const who = activeMember?.nickname || activeMember?.name;
+      if (who) {
+        showMissBubble(`Hey y'all! Ada pesan spesial buat ${who}!`, 3800);
+      }
+    }, 900);
   }
 
   if (document.readyState === "loading") {

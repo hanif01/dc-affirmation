@@ -1,5 +1,6 @@
 /* ==========================================================================
-   KARTU AFIRMASI DALE CARNEGIE — FUN BADDIE / POP-GLAM EDITORIAL THEME
+   KARTU AFIRMASI DALE CARNEGIE — TVA (TIME VARIANCE AUTHORITY) RETRO-AMBER
+   Terinspirasi estetika TemPad, CRT Amber, Sacred Timeline, & Dossier Manila.
    Mendukung:
    - HP Portrait (9:16, 320px–540px)
    - HP Landscape (16:9 layar pendek)
@@ -8,49 +9,44 @@
    ========================================================================== */
 
 :root {
-  /* Palet Glossy Berry-Noir + Hot Magenta + Electric Violet + Champagne Glow */
-  --noir-950: #0e0617;
-  --noir-900: #170a24;
-  --noir-800: #25103a;
-  --noir-700: #371754;
+  /* Palet TVA: Deep Espresso CRT + Phosphor Amber Orange + Vintage Manila Paper */
+  --tva-void: #0d0a08;
+  --tva-bg: #15100c;
+  --tva-console: #1e1610;
+  --tva-console-hi: #291e16;
 
-  --pink-500: #ff2e88;
-  --pink-400: #ff5ca8;
-  --pink-300: #ff99cb;
-  --coral-400: #ff7a6b;
-  --violet-400: #b975ff;
-  --violet-300: #d8b4fe;
-  --gold-300: #ffe0a3;
-  --gold-400: #ffca73;
+  --amber-600: #d95b0f;
+  --amber-500: #ff851b;
+  --amber-400: #ffa545;
+  --amber-300: #ffd28a;
+  --amber-soft: rgba(255, 133, 27, 0.14);
+  --amber-line: rgba(255, 154, 62, 0.42);
+  --amber-glow: rgba(255, 133, 27, 0.36);
 
-  --grad-baddie: linear-gradient(135deg, #ff3d9a 0%, #c058ff 52%, #ffb86c 100%);
-  --grad-cta: linear-gradient(135deg, #ff2e88 0%, #ff5e7e 48%, #a855f7 100%);
-  --grad-name: linear-gradient(135deg, #ffffff 0%, #ffd6eb 52%, #ffe4b5 100%);
+  --rust-500: #c84b28;
+  --olive-500: #5a6b54;
 
-  --glass-border: rgba(255, 168, 220, 0.34);
-  --glass-soft: rgba(255, 92, 168, 0.14);
+  --paper-bg: #f6ecd7;
+  --paper-elevated: #fcf6e8;
+  --paper-tint: #ecdcb9;
+  --paper-border: rgba(124, 83, 44, 0.28);
 
-  --paper-bg: #fffafd;
-  --paper-elevated: #ffffff;
-  --paper-tint: #fff0f7;
-  --paper-lilac: #f6efff;
-  --paper-border: rgba(192, 88, 255, 0.2);
+  --ink-900: #231811;
+  --ink-700: #463427;
+  --ink-500: #7a604b;
 
-  --ink-900: #1e102b;
-  --ink-700: #422f54;
-  --ink-500: #78608e;
-
-  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", -apple-system,
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", -apple-system,
     BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, sans-serif;
 
-  --radius-xl: 30px;
-  --radius-lg: 22px;
-  --radius-md: 16px;
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
   --shadow-deep:
-    0 32px 80px -18px rgba(8, 2, 18, 0.78),
-    0 0 42px -12px rgba(255, 46, 136, 0.28);
+    0 30px 76px -18px rgba(4, 2, 1, 0.84),
+    0 0 40px -14px rgba(255, 133, 27, 0.24);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 
@@ -83,9 +79,9 @@ body {
   font-family: var(--font-sans);
   color: var(--paper-bg);
   background:
-    radial-gradient(circle at 18% 12%, #3a1252 0%, transparent 45%),
-    radial-gradient(circle at 86% 84%, #47123c 0%, transparent 48%),
-    linear-gradient(160deg, var(--noir-900) 0%, var(--noir-950) 100%);
+    radial-gradient(circle at 18% 16%, #312014 0%, transparent 48%),
+    radial-gradient(circle at 84% 86%, #241b13 0%, transparent 48%),
+    linear-gradient(160deg, var(--tva-bg) 0%, var(--tva-void) 100%);
   overflow-x: hidden;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -104,7 +100,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Latar Belakang Ambien Aurora Glam & Kanvas Konfeti
+   Latar Belakang Ambien TVA: Glow Amber, Grid Teknis, Scanline CRT, Sacred Timeline
    -------------------------------------------------------------------------- */
 .ambient-bg {
   position: fixed;
@@ -117,47 +113,90 @@ body {
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(85px);
-  opacity: 0.48;
-  animation: orbDrift 11s ease-in-out infinite alternate;
+  filter: blur(88px);
+  opacity: 0.42;
 }
 
 .orb-1 {
-  width: min(76vw, 580px);
-  height: min(76vw, 580px);
+  width: min(74vw, 560px);
+  height: min(74vw, 560px);
   top: -18%;
-  left: -14%;
-  background: radial-gradient(circle, rgba(255, 46, 136, 0.56), rgba(185, 117, 255, 0.2) 55%, transparent 72%);
+  left: -12%;
+  background: radial-gradient(circle, rgba(255, 133, 27, 0.42), transparent 68%);
 }
 
 .orb-2 {
-  width: min(72vw, 540px);
-  height: min(72vw, 540px);
+  width: min(68vw, 520px);
+  height: min(68vw, 520px);
   bottom: -20%;
-  right: -14%;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.58), rgba(255, 184, 108, 0.24) 55%, transparent 72%);
-  animation-delay: -5.5s;
-}
-
-@keyframes orbDrift {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(24px, 18px) scale(1.08);
-  }
+  right: -12%;
+  background: radial-gradient(circle, rgba(196, 108, 38, 0.32), rgba(90, 107, 84, 0.2) 55%, transparent 72%);
 }
 
 .ambient-grid {
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(rgba(255, 196, 232, 0.2) 1.2px, transparent 1.2px),
-    radial-gradient(rgba(255, 214, 148, 0.16) 1px, transparent 1px);
-  background-size: 36px 36px, 60px 60px;
-  background-position: 0 0, 18px 24px;
-  mask-image: radial-gradient(circle at center, black 38%, transparent 88%);
-  -webkit-mask-image: radial-gradient(circle at center, black 38%, transparent 88%);
+    linear-gradient(to right, rgba(255, 165, 69, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 165, 69, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at center, black 32%, transparent 86%);
+  -webkit-mask-image: radial-gradient(circle at center, black 32%, transparent 86%);
+}
+
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+  opacity: 0.45;
+}
+
+.sacred-timeline {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: min(46vh, 360px);
+  transform: translateY(-50%);
+  opacity: 0.65;
+}
+
+.timeline-main {
+  filter: drop-shadow(0 0 8px rgba(255, 148, 46, 0.65));
+  animation: timelineGlow 5s ease-in-out infinite alternate;
+}
+
+.timeline-branch {
+  stroke-dasharray: 8 6;
+  animation: branchFlow 18s linear infinite;
+}
+
+.branch-bottom {
+  animation-direction: reverse;
+}
+
+@keyframes timelineGlow {
+  0% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes branchFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -140;
+  }
 }
 
 #confetti-canvas {
@@ -200,13 +239,13 @@ body.has-demo-bar .app-shell {
 }
 
 .stage.is-entering {
-  animation: stageReveal 0.65s var(--ease-out-expo) both;
+  animation: stageReveal 0.62s var(--ease-out-expo) both;
 }
 
 @keyframes stageReveal {
   from {
     opacity: 0;
-    transform: translateY(22px) scale(0.96);
+    transform: translateY(18px) scale(0.975);
   }
   to {
     opacity: 1;
@@ -215,101 +254,95 @@ body.has-demo-bar .app-shell {
 }
 
 /* --------------------------------------------------------------------------
-   Ornamen Sparkle Sudut Y2K & Event Pill
+   Ornamen Sudut Teknis TemPad & Event Pill TVA
    -------------------------------------------------------------------------- */
 .corner {
   position: absolute;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   pointer-events: none;
-  display: grid;
-  place-items: center;
-  z-index: 2;
-}
-
-.corner::before {
-  content: "✦";
-  font-size: 1rem;
-  line-height: 1;
-  background: var(--grad-baddie);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 8px rgba(255, 79, 163, 0.7));
-  animation: sparklePulse 3.2s ease-in-out infinite;
+  border-color: var(--amber-400);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.78;
 }
 
 .corner-tl {
-  top: 16px;
-  left: 16px;
+  top: 14px;
+  left: 14px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+  border-top-left-radius: 4px;
 }
 
 .corner-tr {
-  top: 16px;
-  right: 16px;
-}
-
-.corner-tr::before {
-  font-size: 0.78rem;
-  animation-delay: 0.8s;
+  top: 14px;
+  right: 14px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+  border-top-right-radius: 4px;
 }
 
 .corner-bl {
-  bottom: 16px;
-  left: 16px;
-}
-
-.corner-bl::before {
-  font-size: 0.78rem;
-  animation-delay: 1.6s;
+  bottom: 14px;
+  left: 14px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+  border-bottom-left-radius: 4px;
 }
 
 .corner-br {
-  bottom: 16px;
-  right: 16px;
-}
-
-.corner-br::before {
-  animation-delay: 2.4s;
-}
-
-@keyframes sparklePulse {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(0.9) rotate(0deg);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.18) rotate(16deg);
-  }
+  bottom: 14px;
+  right: 14px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+  border-bottom-right-radius: 4px;
 }
 
 .event-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 153, 203, 0.42);
-  background: linear-gradient(135deg, rgba(255, 46, 136, 0.22), rgba(185, 117, 255, 0.2));
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: #ffe3f2;
-  font-size: 0.72rem;
-  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1.5px solid var(--amber-line);
+  background: var(--amber-soft);
+  color: var(--amber-300);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  box-shadow: 0 6px 18px -6px rgba(255, 46, 136, 0.45);
+  box-shadow: 0 0 18px -6px rgba(255, 133, 27, 0.55);
+}
+
+.event-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber-500);
+  box-shadow: 0 0 8px var(--amber-500);
+  animation: ledBlink 2.4s ease-in-out infinite;
+}
+
+@keyframes ledBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 
 .event-pill-sm {
-  font-size: 0.68rem;
-  padding: 6px 14px;
+  font-size: 0.66rem;
+  padding: 5px 12px;
 }
 
 /* --------------------------------------------------------------------------
-   STAGE 1: SAMPUL / VIP MAIN-CHARACTER COVER
+   STAGE 1: SAMPUL / LAYAR TEMPAD TVA
    -------------------------------------------------------------------------- */
 .envelope-card {
   position: relative;
@@ -318,14 +351,13 @@ body.has-demo-bar .app-shell {
   min-height: min(620px, calc(100dvh - 48px));
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(circle at 82% 14%, rgba(255, 79, 163, 0.24), transparent 46%),
-    radial-gradient(circle at 18% 88%, rgba(168, 85, 247, 0.26), transparent 48%),
-    linear-gradient(155deg, rgba(44, 17, 68, 0.94) 0%, rgba(21, 9, 34, 0.97) 100%);
-  border: 1.5px solid var(--glass-border);
+    radial-gradient(circle at 50% 18%, rgba(255, 133, 27, 0.14), transparent 54%),
+    linear-gradient(160deg, rgba(41, 30, 22, 0.96) 0%, rgba(22, 16, 12, 0.98) 100%);
+  border: 1.5px solid var(--amber-line);
   box-shadow:
     var(--shadow-deep),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 0 40px rgba(255, 92, 168, 0.07);
+    inset 0 1px 0 rgba(255, 210, 138, 0.18),
+    inset 0 0 36px rgba(255, 133, 27, 0.06);
   padding: clamp(28px, 5vw, 44px) clamp(22px, 5vw, 38px);
   display: flex;
   flex-direction: column;
@@ -333,20 +365,18 @@ body.has-demo-bar .app-shell {
   overflow: hidden;
 }
 
-/* Kilau holografik diagonal halus */
+/* Garis scanline halus & garis horisontal konsol TemPad */
 .envelope-card::before {
   content: "";
   position: absolute;
-  inset: -40%;
-  background: linear-gradient(
-    120deg,
-    transparent 32%,
-    rgba(255, 198, 232, 0.08) 46%,
-    rgba(255, 224, 163, 0.12) 50%,
-    rgba(192, 132, 252, 0.08) 54%,
-    transparent 68%
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 5px,
+    rgba(255, 165, 69, 0.025) 5px,
+    rgba(255, 165, 69, 0.025) 6px
   );
-  transform: rotate(-8deg);
   pointer-events: none;
 }
 
@@ -370,15 +400,17 @@ body.has-demo-bar .envelope-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 }
 
 .cover-subtitle {
   margin: 0;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: rgba(246, 226, 255, 0.78);
-  letter-spacing: 0.06em;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: rgba(255, 210, 138, 0.72);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .cover-center {
@@ -388,17 +420,17 @@ body.has-demo-bar .envelope-card {
   gap: clamp(16px, 2.8vh, 24px);
 }
 
-/* Segel / Medali Holo-Glam */
+/* Segel / Medali TemPad Amber */
 .wax-seal {
   width: clamp(86px, 17vw, 108px);
   height: clamp(86px, 17vw, 108px);
   border-radius: 50%;
   padding: 5px;
-  background: var(--grad-baddie);
+  background: linear-gradient(145deg, #ffd28a 0%, #ff851b 52%, #b8490b 100%);
   box-shadow:
-    0 16px 38px rgba(0, 0, 0, 0.45),
-    0 0 28px rgba(255, 61, 154, 0.35),
-    inset 0 2px 4px rgba(255, 255, 255, 0.55);
+    0 16px 36px rgba(0, 0, 0, 0.55),
+    0 0 26px rgba(255, 133, 27, 0.34),
+    inset 0 2px 4px rgba(255, 244, 218, 0.55);
   display: grid;
   place-items: center;
   transition: transform 0.35s var(--ease-bounce), box-shadow 0.3s ease;
@@ -413,8 +445,8 @@ body.has-demo-bar .envelope-card {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 1.5px dashed rgba(255, 255, 255, 0.65);
-  background: linear-gradient(145deg, #2b1144 0%, #4b1864 60%, #ff2e88 140%);
+  border: 1.5px dashed rgba(255, 232, 194, 0.72);
+  background: radial-gradient(circle at 34% 30%, #3a2617, #1a110b 82%);
   display: grid;
   place-items: center;
 }
@@ -422,9 +454,9 @@ body.has-demo-bar .envelope-card {
 .wax-seal-initials {
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 4.2vw, 2.3rem);
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  color: var(--amber-300);
+  letter-spacing: 0.04em;
   line-height: 1;
 }
 
@@ -437,19 +469,19 @@ body.has-demo-bar .envelope-card {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: var(--grad-baddie);
+  background: linear-gradient(145deg, #ffe0a3 0%, #ff851b 52%, #b54509 100%);
   box-shadow:
-    0 20px 44px rgba(12, 3, 24, 0.56),
-    0 0 0 7px rgba(255, 92, 168, 0.16),
-    0 0 34px rgba(255, 61, 154, 0.38);
+    0 18px 42px rgba(6, 3, 1, 0.66),
+    0 0 0 6px rgba(255, 133, 27, 0.14),
+    0 0 32px rgba(255, 133, 27, 0.32);
 }
 
 .cover-medallion.has-photo:hover {
-  transform: scale(1.04) rotate(-2deg);
+  transform: scale(1.04);
   box-shadow:
-    0 24px 50px rgba(12, 3, 24, 0.62),
-    0 0 0 9px rgba(192, 88, 255, 0.22),
-    0 0 42px rgba(255, 61, 154, 0.52);
+    0 22px 48px rgba(6, 3, 1, 0.72),
+    0 0 0 8px rgba(255, 165, 69, 0.2),
+    0 0 40px rgba(255, 133, 27, 0.48);
 }
 
 .cover-avatar-photo {
@@ -461,36 +493,35 @@ body.has-demo-bar .envelope-card {
   object-fit: cover;
   display: block;
   background: #f4ecdc;
-  border: 2.5px solid #1b0c2b;
+  border: 2.5px solid #1d140e;
 }
 
 .cover-recipient {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .for-label {
   margin: 0;
-  font-size: 0.74rem;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: var(--pink-300);
+  color: var(--amber-400);
 }
 
 .cover-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 7vw, 3.25rem);
-  font-weight: 800;
+  font-size: clamp(2.25rem, 6.8vw, 3.2rem);
+  font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.02em;
-  background: var(--grad-name);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--paper-elevated);
+  text-shadow: 0 2px 18px rgba(255, 133, 27, 0.24);
 }
 
 .cover-badge {
@@ -498,19 +529,19 @@ body.has-demo-bar .envelope-card {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 196, 232, 0.28);
-  font-size: clamp(0.84rem, 2.2vw, 0.94rem);
+  padding: 5px 14px;
+  border-radius: 6px;
+  background: rgba(255, 133, 27, 0.12);
+  border: 1px solid rgba(255, 165, 69, 0.34);
+  font-family: var(--font-mono);
+  font-size: clamp(0.76rem, 2vw, 0.84rem);
   font-weight: 600;
-  color: var(--gold-300);
+  color: var(--amber-300);
 }
 
 .cover-badge::before {
-  content: "✦";
-  color: var(--pink-400);
-  font-size: 0.78rem;
+  content: "//";
+  color: var(--amber-500);
 }
 
 .cover-footer {
@@ -521,6 +552,7 @@ body.has-demo-bar .envelope-card {
   gap: 14px;
 }
 
+/* Tombol Konsol TemPad Oranye Menyala */
 .btn-open {
   position: relative;
   overflow: hidden;
@@ -529,31 +561,30 @@ body.has-demo-bar .envelope-card {
   justify-content: center;
   gap: 10px;
   width: min(100%, 310px);
-  padding: 16px 26px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  border-radius: 999px;
-  background: var(--grad-cta);
-  color: #ffffff;
+  padding: 15px 24px;
+  border: 1.5px solid #ffd28a;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffa43b 0%, #ff7a14 55%, #dc550a 100%);
+  color: #1a0f08;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   cursor: pointer;
   box-shadow:
-    0 14px 34px -8px rgba(255, 46, 136, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42);
-  transition: transform 0.28s var(--ease-bounce), box-shadow 0.25s ease, filter 0.2s ease;
+    0 14px 32px -8px rgba(255, 122, 20, 0.65),
+    inset 0 1px 0 rgba(255, 244, 214, 0.65);
+  transition: transform 0.25s var(--ease-bounce), box-shadow 0.25s ease, filter 0.2s ease;
 }
 
-/* Kilau menggeser pada tombol CTA */
 .btn-open::before {
   content: "";
   position: absolute;
   top: 0;
   left: -120%;
-  width: 75%;
+  width: 72%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 230, 0.42), transparent);
   transform: skewX(-22deg);
   transition: left 0.65s var(--ease-out-expo);
 }
@@ -563,22 +594,23 @@ body.has-demo-bar .envelope-card {
 }
 
 .btn-open:hover {
-  transform: translateY(-3px) scale(1.02);
+  transform: translateY(-2px) scale(1.015);
   box-shadow:
-    0 20px 40px -8px rgba(255, 46, 136, 0.85),
-    0 0 24px rgba(185, 117, 255, 0.45);
+    0 18px 38px -8px rgba(255, 133, 27, 0.8),
+    0 0 22px rgba(255, 165, 69, 0.42);
   filter: brightness(1.05);
 }
 
 .btn-open:active {
-  transform: translateY(0) scale(0.97);
+  transform: translateY(0) scale(0.98);
 }
 
 .btn-open:focus-visible,
 .btn-secondary:focus-visible,
 .demo-select:focus-visible,
-.demo-copy-btn:focus-visible {
-  outline: 2.5px solid var(--pink-300);
+.demo-copy-btn:focus-visible,
+.miss-minutes-btn:focus-visible {
+  outline: 2.5px solid var(--amber-300);
   outline-offset: 3px;
 }
 
@@ -589,20 +621,20 @@ body.has-demo-bar .envelope-card {
 }
 
 .btn-open:hover .btn-open-icon {
-  transform: translateX(5px);
+  transform: translateX(4px);
 }
 
 .cover-meta {
   margin: 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: rgba(235, 212, 250, 0.62);
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(246, 236, 215, 0.56);
+  letter-spacing: 0.06em;
 }
 
 /* --------------------------------------------------------------------------
-   STAGE 2: KARTU TERBUKA (FOLIO POP-GLAM ADAPTIF)
-   Default (Mobile 9:16 & Portrait Tablet): Kartu vertikal mengalir rapi
+   STAGE 2: KARTU TERBUKA (TEMPAD MONITOR + BERKAS DOSSIER MANILA)
    -------------------------------------------------------------------------- */
 .folio {
   width: 100%;
@@ -612,17 +644,16 @@ body.has-demo-bar .envelope-card {
   display: grid;
   grid-template-columns: 1fr;
   box-shadow: var(--shadow-deep);
-  border: 1.5px solid var(--glass-border);
+  border: 1.5px solid var(--amber-line);
   background: var(--paper-bg);
 }
 
-/* Panel Identitas (Glossy Berry-Plum + Neon Pink/Violet Glow) */
+/* Panel Kiri: Monitor CRT TemPad */
 .folio-cover {
   position: relative;
   background:
-    radial-gradient(circle at 20% 10%, rgba(255, 61, 154, 0.28), transparent 50%),
-    radial-gradient(circle at 86% 90%, rgba(168, 85, 247, 0.34), transparent 52%),
-    linear-gradient(162deg, #2d1247 0%, #190b28 65%, #11061c 100%);
+    radial-gradient(circle at 50% 15%, rgba(255, 133, 27, 0.16), transparent 52%),
+    linear-gradient(164deg, #271c14 0%, #17110d 68%, #100c09 100%);
   color: var(--paper-bg);
   padding: clamp(26px, 5vw, 38px) clamp(22px, 5vw, 34px);
   display: flex;
@@ -630,6 +661,25 @@ body.has-demo-bar .envelope-card {
   align-items: center;
   text-align: center;
   gap: 20px;
+}
+
+.folio-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 5px,
+    rgba(255, 165, 69, 0.025) 5px,
+    rgba(255, 165, 69, 0.025) 6px
+  );
+  pointer-events: none;
+}
+
+.folio-cover > * {
+  position: relative;
+  z-index: 1;
 }
 
 .folio-cover-top {
@@ -650,20 +700,20 @@ body.has-demo-bar .envelope-card {
   height: clamp(92px, 20vw, 118px);
   border-radius: 50%;
   padding: 4px;
-  background: var(--grad-baddie);
+  background: linear-gradient(145deg, #ffe0a3 0%, #ff851b 55%, #b54509 100%);
   box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.45),
-    0 0 0 5px rgba(255, 92, 168, 0.16),
-    0 0 24px rgba(255, 61, 154, 0.32);
+    0 14px 30px rgba(0, 0, 0, 0.52),
+    0 0 0 5px rgba(255, 133, 27, 0.14),
+    0 0 22px rgba(255, 133, 27, 0.28);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  transition: transform 0.32s var(--ease-bounce);
+  transition: transform 0.3s var(--ease-bounce);
 }
 
 .avatar-frame:hover {
-  transform: scale(1.05) rotate(2deg);
+  transform: scale(1.04);
 }
 
 .avatar-photo {
@@ -675,20 +725,20 @@ body.has-demo-bar .envelope-card {
   object-fit: cover;
   display: block;
   background: #f4ecdc;
-  border: 2px solid #1b0c2b;
+  border: 2px solid #1d140e;
 }
 
 .avatar-initials {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #561d79, #1b0b2d 85%);
+  background: radial-gradient(circle at 30% 25%, #3c2615, #18100a 85%);
   display: grid;
   place-items: center;
   font-family: var(--font-display);
   font-size: clamp(1.85rem, 4.5vw, 2.35rem);
-  font-weight: 800;
-  color: var(--gold-300);
+  font-weight: 700;
+  color: var(--amber-300);
 }
 
 .identity-text {
@@ -701,24 +751,22 @@ body.has-demo-bar .envelope-card {
 .card-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 5.8vw, 2.65rem);
-  font-weight: 800;
+  font-size: clamp(1.95rem, 5.6vw, 2.6rem);
+  font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.02em;
-  background: var(--grad-name);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--paper-elevated);
 }
 
 .card-badge {
   margin: 2px 0 0;
-  padding: 5px 13px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 196, 232, 0.26);
-  font-size: 0.85rem;
-  color: var(--gold-300);
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: rgba(255, 133, 27, 0.13);
+  border: 1px solid rgba(255, 165, 69, 0.32);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--amber-300);
   font-weight: 600;
 }
 
@@ -732,11 +780,12 @@ body.has-demo-bar .envelope-card {
 
 .section-micro-label {
   margin: 0;
-  font-size: 0.7rem;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: rgba(255, 182, 222, 0.74);
+  color: rgba(255, 198, 128, 0.72);
 }
 
 .strengths-list {
@@ -750,52 +799,53 @@ body.has-demo-bar .envelope-card {
 }
 
 .strengths-list li {
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #ffffff;
-  background: linear-gradient(135deg, rgba(255, 61, 154, 0.24), rgba(185, 117, 255, 0.22));
-  border: 1px solid rgba(255, 168, 220, 0.4);
-  box-shadow: 0 6px 16px -8px rgba(255, 46, 136, 0.55);
-  transition: transform 0.22s var(--ease-bounce), border-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--paper-elevated);
+  background: rgba(255, 133, 27, 0.12);
+  border: 1px solid rgba(255, 165, 69, 0.36);
+  transition: transform 0.2s var(--ease-bounce), background 0.2s ease;
 }
 
-.strengths-list li:nth-child(2n) {
-  background: linear-gradient(135deg, rgba(185, 117, 255, 0.26), rgba(255, 184, 108, 0.2));
-  border-color: rgba(216, 180, 254, 0.44);
-}
-
-.strengths-list li:nth-child(3n) {
-  background: linear-gradient(135deg, rgba(255, 122, 107, 0.24), rgba(255, 202, 115, 0.22));
-  border-color: rgba(255, 210, 150, 0.42);
+.strengths-list li::before {
+  content: "▪";
+  color: var(--amber-500);
+  font-size: 0.85em;
 }
 
 .strengths-list li:hover {
-  transform: translateY(-2px) rotate(-1.5deg);
+  transform: translateY(-2px);
+  background: rgba(255, 133, 27, 0.22);
 }
 
 .cover-quote {
   margin: 4px 0 0;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 196, 232, 0.2);
+  padding: 13px 15px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.26);
+  border: 1px solid rgba(255, 165, 69, 0.22);
+  border-left: 3px solid var(--amber-500);
   font-family: var(--font-sans);
-  font-size: clamp(0.9rem, 2.3vw, 0.98rem);
+  font-size: clamp(0.88rem, 2.2vw, 0.96rem);
   font-style: italic;
   font-weight: 500;
   line-height: 1.55;
-  color: rgba(255, 240, 250, 0.92);
+  color: rgba(246, 236, 215, 0.88);
+  text-align: left;
   max-width: 36ch;
 }
 
-/* Panel Surat (Blush Pearl Clean — Nyaman & Super Kontras Dibaca) */
+/* Panel Kanan: Berkas Dossier Manila Hangat */
 .folio-letter {
   background:
-    radial-gradient(circle at top right, rgba(255, 92, 168, 0.1), transparent 52%),
-    radial-gradient(circle at bottom left, rgba(185, 117, 255, 0.08), transparent 50%),
-    var(--paper-bg);
+    radial-gradient(circle at top right, rgba(255, 148, 46, 0.12), transparent 52%),
+    linear-gradient(180deg, var(--paper-elevated) 0%, var(--paper-bg) 100%);
   color: var(--ink-900);
   display: flex;
   flex-direction: column;
@@ -803,54 +853,53 @@ body.has-demo-bar .envelope-card {
 }
 
 .letter-scroll {
-  padding: clamp(24px, 5vw, 42px) clamp(20px, 5vw, 44px) clamp(18px, 3vw, 28px);
+  padding: clamp(24px, 5vw, 40px) clamp(20px, 5vw, 44px) clamp(18px, 3vw, 28px);
   flex: 1;
 }
 
 .letter-header {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 18px;
 }
 
 .letter-date {
   display: inline-flex;
   align-self: flex-start;
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: var(--paper-lilac);
-  color: #8b35d6;
-  font-size: 0.72rem;
-  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(200, 75, 40, 0.08);
+  border: 1px solid rgba(200, 75, 40, 0.34);
+  color: var(--rust-500);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
 }
 
 .letter-salutation {
-  margin: 2px 0 0;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4.8vw, 2.25rem);
-  font-weight: 800;
+  font-size: clamp(1.75rem, 4.6vw, 2.2rem);
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink-900);
   line-height: 1.16;
 }
 
 .letter-salutation span {
-  background: linear-gradient(135deg, #e11d74 0%, #8b35d6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--amber-600);
 }
 
 .letter-highlight {
   position: relative;
   margin: 0 0 22px;
-  padding: 16px 18px 16px 20px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--paper-tint) 0%, var(--paper-lilac) 100%);
-  border: 1px solid rgba(255, 92, 168, 0.24);
+  padding: 15px 18px 15px 20px;
+  border-radius: 10px;
+  background: var(--paper-tint);
+  border: 1px solid rgba(168, 108, 46, 0.28);
   overflow: hidden;
 }
 
@@ -861,16 +910,16 @@ body.has-demo-bar .envelope-card {
   bottom: 0;
   left: 0;
   width: 5px;
-  background: var(--grad-baddie);
+  background: linear-gradient(180deg, var(--amber-500), var(--rust-500));
 }
 
 .letter-highlight p {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.08rem, 2.7vw, 1.24rem);
+  font-size: clamp(1.06rem, 2.6vw, 1.2rem);
   font-weight: 700;
-  line-height: 1.46;
-  color: #2b1240;
+  line-height: 1.48;
+  color: #2b1a0e;
 }
 
 .letter-body {
@@ -887,14 +936,37 @@ body.has-demo-bar .envelope-card {
 }
 
 .letter-signature {
+  position: relative;
   margin-top: 28px;
+  padding-right: 10px;
+}
+
+/* Stempel Retro TVA di sisi kanan atas area tanda tangan */
+.letter-signature::after {
+  content: "FOR ALL TIME.\A ALWAYS.";
+  white-space: pre;
+  position: absolute;
+  right: 4px;
+  top: 2px;
+  padding: 5px 9px;
+  border: 2px solid rgba(200, 75, 40, 0.44);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.12em;
+  text-align: center;
+  color: rgba(200, 75, 40, 0.6);
+  transform: rotate(-7deg);
+  pointer-events: none;
 }
 
 .signature-divider {
   width: 68px;
-  height: 4px;
-  border-radius: 999px;
-  background: var(--grad-baddie);
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--amber-500), var(--rust-500));
   margin-bottom: 14px;
 }
 
@@ -904,22 +976,24 @@ body.has-demo-bar .envelope-card {
   font-weight: 600;
   font-style: italic;
   line-height: 1.5;
-  color: #a3256d;
+  color: var(--rust-500);
+  max-width: 34ch;
 }
 
 .signature-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.8vw, 1.85rem);
-  font-weight: 800;
+  font-size: clamp(1.48rem, 3.6vw, 1.82rem);
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink-900);
 }
 
 .signature-meta {
   margin: 4px 0 0;
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
   color: var(--ink-500);
   display: flex;
   flex-wrap: wrap;
@@ -928,7 +1002,7 @@ body.has-demo-bar .envelope-card {
 }
 
 .dot-sep {
-  color: var(--pink-400);
+  color: var(--amber-600);
 }
 
 /* Action Bar Bawah Surat */
@@ -939,9 +1013,9 @@ body.has-demo-bar .envelope-card {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 14px clamp(18px, 4vw, 36px);
+  padding: 13px clamp(18px, 4vw, 36px);
   border-top: 1px solid var(--paper-border);
-  background: linear-gradient(90deg, rgba(255, 240, 247, 0.85), rgba(246, 239, 255, 0.85));
+  background: #ead9b8;
 }
 
 .letter-actions-right {
@@ -954,35 +1028,34 @@ body.has-demo-bar .envelope-card {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 15px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(192, 88, 255, 0.24);
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(124, 83, 44, 0.34);
   background: var(--paper-elevated);
   color: var(--ink-900);
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 12px -6px rgba(139, 53, 214, 0.35);
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.24s var(--ease-bounce);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.22s var(--ease-bounce);
 }
 
 .btn-secondary svg {
   width: 15px;
   height: 15px;
   flex-shrink: 0;
-  color: #d6247a;
+  color: var(--amber-600);
 }
 
 .btn-secondary:hover {
-  background: var(--paper-tint);
-  border-color: var(--pink-400);
-  color: #b51765;
-  transform: translateY(-2px);
+  background: #fff8eb;
+  border-color: var(--amber-500);
+  color: var(--amber-600);
+  transform: translateY(-1px);
 }
 
 .btn-secondary:active {
-  transform: translateY(0) scale(0.97);
+  transform: translateY(0) scale(0.98);
 }
 
 /* --------------------------------------------------------------------------
@@ -993,10 +1066,8 @@ body.has-demo-bar .envelope-card {
   max-width: 480px;
   padding: clamp(32px, 6vw, 48px) clamp(24px, 5vw, 40px);
   border-radius: var(--radius-xl);
-  border: 1.5px solid var(--glass-border);
-  background:
-    radial-gradient(circle at 80% 15%, rgba(255, 61, 154, 0.22), transparent 50%),
-    linear-gradient(155deg, rgba(44, 17, 68, 0.94), rgba(21, 9, 34, 0.98));
+  border: 1.5px solid var(--amber-line);
+  background: linear-gradient(155deg, rgba(41, 30, 22, 0.96), rgba(20, 14, 10, 0.98));
   box-shadow: var(--shadow-deep);
   text-align: center;
   display: flex;
@@ -1009,27 +1080,180 @@ body.has-demo-bar .envelope-card {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 5vw, 2.3rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  background: var(--grad-name);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-weight: 700;
+  line-height: 1.16;
+  color: var(--paper-elevated);
 }
 
 .notfound-desc {
   margin: 0;
   font-size: 0.94rem;
-  color: rgba(246, 226, 255, 0.82);
+  color: rgba(246, 236, 215, 0.78);
   max-width: 38ch;
 }
 
 .notfound-meta {
   margin: 4px 0 0;
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: rgba(255, 210, 138, 0.62);
+}
+
+/* --------------------------------------------------------------------------
+   MASKOT HOLOGRAM MISS MINUTES (MELAMBAI-LAMBAI & INTERAKTIF)
+   -------------------------------------------------------------------------- */
+.miss-minutes-widget {
+  position: fixed;
+  z-index: 35;
+  top: calc(10px + var(--safe-top));
+  right: calc(10px + var(--safe-right));
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.miss-minutes-btn {
+  pointer-events: auto;
+  width: 64px;
+  height: 72px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 16px rgba(255, 133, 27, 0.45));
+  transition: transform 0.25s var(--ease-bounce), filter 0.25s ease;
+}
+
+.miss-minutes-btn:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 8px 22px rgba(255, 154, 62, 0.72));
+}
+
+.miss-minutes-btn.is-boing {
+  animation: missBoing 0.55s var(--ease-bounce);
+}
+
+.miss-minutes-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Animasi mengambang hologram */
+.mm-float-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: missFloat 3.1s ease-in-out infinite;
+}
+
+.mm-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: missShadow 3.1s ease-in-out infinite;
+}
+
+/* Animasi tangan kanan melambai-lambai tepat dari bahu */
+.mm-arm-wave {
+  transform-box: view-box;
+  transform-origin: 102px 68px;
+  animation: missWave 1.15s ease-in-out infinite;
+}
+
+/* Animasi berkedip lembut */
+.mm-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: missBlink 4.6s ease-in-out infinite;
+}
+
+@keyframes missFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes missShadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scaleX(0.76);
+    opacity: 0.16;
+  }
+}
+
+@keyframes missWave {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  25% {
+    transform: rotate(18deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes missBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes missBoing {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.16) rotate(-6deg);
+  }
+  65% {
+    transform: scale(0.95) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.miss-bubble {
+  max-width: 210px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(24, 17, 12, 0.94);
+  border: 1.5px solid var(--amber-line);
+  color: var(--amber-300);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 600;
-  color: rgba(235, 212, 250, 0.58);
+  line-height: 1.4;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateX(8px) scale(0.94);
+  transition: opacity 0.25s ease, transform 0.28s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.miss-bubble.is-visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
 }
 
 /* --------------------------------------------------------------------------
@@ -1051,22 +1275,20 @@ body.has-demo-bar .envelope-card {
   justify-content: space-between;
   gap: 10px;
   padding: 9px 14px;
-  border-radius: 18px;
-  background: rgba(20, 8, 34, 0.9);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+  border-radius: 12px;
+  background: rgba(22, 16, 12, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid var(--amber-line);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
 }
 
 .demo-tag {
+  font-family: var(--font-mono);
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.14em;
-  background: var(--grad-baddie);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--amber-400);
 }
 
 .demo-controls {
@@ -1081,29 +1303,27 @@ body.has-demo-bar .envelope-card {
 .demo-select {
   flex: 1;
   max-width: 240px;
-  padding: 7px 11px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 168, 220, 0.36);
-  background: rgba(45, 18, 72, 0.94);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 165, 69, 0.38);
+  background: #281d15;
+  color: var(--paper-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   cursor: pointer;
 }
 
 .demo-copy-btn {
-  padding: 8px 13px;
-  border-radius: 10px;
+  padding: 7px 12px;
+  border-radius: 8px;
   border: none;
-  background: var(--grad-cta);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
+  background: linear-gradient(135deg, #ffa43b, #e86812);
+  color: #1a0f08;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 6px 16px -4px rgba(255, 46, 136, 0.6);
   transition: filter 0.2s ease, transform 0.2s var(--ease-bounce);
 }
 
@@ -1119,16 +1339,17 @@ body.has-demo-bar .envelope-card {
   left: 50%;
   transform: translate(-50%, -16px);
   z-index: 50;
-  padding: 11px 20px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #270e3f, #180826);
-  color: #ffe3f2;
-  border: 1px solid rgba(255, 153, 203, 0.5);
-  font-size: 0.84rem;
-  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #1b130d;
+  color: var(--amber-300);
+  border: 1.5px solid var(--amber-line);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
   box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.5),
-    0 0 22px rgba(255, 46, 136, 0.32);
+    0 14px 32px rgba(0, 0, 0, 0.56),
+    0 0 20px rgba(255, 133, 27, 0.28);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.3s var(--ease-out-expo);
@@ -1151,11 +1372,16 @@ body.has-demo-bar .envelope-card {
   .folio {
     max-width: 660px;
   }
+
+  .miss-minutes-btn {
+    width: 76px;
+    height: 86px;
+  }
 }
 
 /* ==========================================================================
    BREAKPOINT ADAPTIF: PC / DESKTOP 16:9 & TABLET LANDSCAPE (>= 960px)
-   Kartu terbuka menjadi dua halaman berdampingan (Open Greeting Card Spread)
+   Kartu terbuka menjadi dua halaman berdampingan (TemPad + Dossier Spread)
    ========================================================================== */
 @media (min-width: 960px) {
   .envelope-card {
@@ -1180,10 +1406,10 @@ body.has-demo-bar .envelope-card {
     min-height: 0;
     justify-content: space-between;
     padding: clamp(24px, 3.6vh, 38px) 32px;
-    border-right: 1px solid rgba(255, 168, 220, 0.22);
+    border-right: 1.5px solid rgba(255, 165, 69, 0.28);
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 92, 168, 0.45) transparent;
+    scrollbar-color: rgba(255, 133, 27, 0.45) transparent;
   }
 
   .folio-letter {
@@ -1197,7 +1423,7 @@ body.has-demo-bar .envelope-card {
     overflow-y: auto;
     padding: clamp(26px, 4vh, 40px) 44px 28px;
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 92, 168, 0.4) transparent;
+    scrollbar-color: rgba(217, 91, 15, 0.4) transparent;
   }
 
   .letter-scroll::-webkit-scrollbar {
@@ -1205,8 +1431,33 @@ body.has-demo-bar .envelope-card {
   }
 
   .letter-scroll::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, rgba(255, 79, 163, 0.55), rgba(185, 117, 255, 0.55));
+    background: rgba(217, 91, 15, 0.45);
     border-radius: 999px;
+  }
+
+  /* Miss Minutes di Desktop: mengambang rapi di pojok kanan bawah */
+  .miss-minutes-widget {
+    top: auto;
+    bottom: 24px;
+    right: 26px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .miss-minutes-btn {
+    width: 96px;
+    height: 108px;
+  }
+
+  .miss-bubble {
+    max-width: 240px;
+    font-size: 0.74rem;
+    transform: translateY(8px) scale(0.95);
+  }
+
+  .miss-bubble.is-visible {
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -1227,14 +1478,18 @@ body.has-demo-bar .envelope-card {
   }
 
   .cover-quote {
-    font-size: 0.9rem;
-    padding: 11px 14px;
+    font-size: 0.88rem;
+    padding: 10px 13px;
+  }
+
+  .miss-minutes-btn {
+    width: 82px;
+    height: 92px;
   }
 }
 
 /* ==========================================================================
    BREAKPOINT ADAPTIF: HP LANDSCAPE (16:9 HORIZONTAL / LAYAR PENDEK)
-   Supaya tombol buka tetap langsung terlihat tanpa scroll canggung
    ========================================================================== */
 @media (orientation: landscape) and (max-height: 560px) and (max-width: 959px) {
   .envelope-card {
@@ -1287,7 +1542,6 @@ body.has-demo-bar .envelope-card {
     align-items: flex-end;
   }
 
-  /* Kartu terbuka versi landscape HP */
   .folio {
     max-width: 760px;
     grid-template-columns: 0.78fr 1.22fr;
@@ -1309,12 +1563,17 @@ body.has-demo-bar .envelope-card {
   }
 
   .cover-quote {
-    font-size: 0.86rem;
-    padding: 10px 12px;
+    font-size: 0.84rem;
+    padding: 9px 11px;
   }
 
   .letter-scroll {
     padding: 22px 24px 16px;
+  }
+
+  .miss-minutes-btn {
+    width: 54px;
+    height: 60px;
   }
 }
 
@@ -1343,6 +1602,7 @@ body.has-demo-bar .envelope-card {
   .stage-notfound,
   .letter-actions,
   .demo-bar,
+  .miss-minutes-widget,
   .toast {
     display: none !important;
   }
@@ -1358,31 +1618,17 @@ body.has-demo-bar .envelope-card {
 
   .folio {
     max-width: 100% !important;
+    height: auto !important;
     max-height: none !important;
     box-shadow: none !important;
-    border: 1px solid #e9c9e4 !important;
+    border: 1.5px solid #c99d66 !important;
     grid-template-columns: 1fr !important;
   }
 
   .folio-cover {
-    background: #230f38 !important;
+    background: #1c1510 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-  }
-
-  .cover-name,
-  .card-name,
-  .letter-salutation span {
-    background: none !important;
-    -webkit-text-fill-color: currentColor !important;
-  }
-
-  .card-name {
-    color: #ffffff !important;
-  }
-
-  .letter-salutation span {
-    color: #c2186a !important;
   }
 
   .letter-scroll {

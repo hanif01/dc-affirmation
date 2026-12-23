@@ -27,6 +27,7 @@ window.CARD_CONFIG = {
     senderName: "Mahendra",
     senderRole: "Rekan Satu Kelompokmu",
     closing: "Salam hangat anti-kaku penuh energi baik,",
+    sound: "sound.mp3",
   },
 
   /**

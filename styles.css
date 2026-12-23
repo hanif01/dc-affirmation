@@ -383,6 +383,122 @@ body {
 }
 
 /* --------------------------------------------------------------------------
+   Tombol Kontrol Suara TVA (Mute / Unmute)
+   -------------------------------------------------------------------------- */
+.sound-toggle {
+  position: fixed;
+  top: calc(14px + var(--safe-top));
+  left: calc(14px + var(--safe-left));
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--amber-line);
+  background: rgba(22, 16, 12, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(246, 236, 215, 0.78);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  transition: transform 0.22s var(--ease-bounce), border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.sound-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--amber-400);
+  color: var(--amber-300);
+}
+
+.sound-toggle:active {
+  transform: scale(0.96);
+}
+
+.sound-toggle:focus-visible {
+  outline: 2.5px solid var(--amber-300);
+  outline-offset: 3px;
+}
+
+.sound-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sound-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sound-icon-on,
+.sound-eq {
+  display: none;
+}
+
+.sound-toggle.is-playing {
+  border-color: var(--amber-500);
+  color: var(--amber-300);
+  background: rgba(38, 25, 15, 0.94);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.48),
+    0 0 18px rgba(255, 133, 27, 0.34);
+}
+
+.sound-toggle.is-playing .sound-icon-on {
+  display: inline-flex;
+  color: var(--amber-400);
+}
+
+.sound-toggle.is-playing .sound-icon-off {
+  display: none;
+}
+
+.sound-toggle.is-playing .sound-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.sound-eq i {
+  display: block;
+  width: 2.5px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--amber-400);
+  animation: eqBounce 0.72s ease-in-out infinite alternate;
+}
+
+.sound-eq i:nth-child(2) {
+  animation-delay: 0.18s;
+  animation-duration: 0.56s;
+}
+
+.sound-eq i:nth-child(3) {
+  animation-delay: 0.34s;
+  animation-duration: 0.66s;
+}
+
+@keyframes eqBounce {
+  0% {
+    height: 3px;
+    opacity: 0.6;
+  }
+  100% {
+    height: 12px;
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
    App Shell & Transisi Stage
    -------------------------------------------------------------------------- */
 .app-shell {
@@ -1390,6 +1506,72 @@ body.has-demo-bar .envelope-card {
   animation: missBlink 4.6s ease-in-out infinite;
 }
 
+/* Mulut berbicara & gelombang suara hologram saat Sound ON */
+.mm-mouth-talk,
+.mm-sound-waves {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.mm-mouth-idle {
+  opacity: 1;
+  transition: opacity 0.18s ease;
+}
+
+.miss-minutes-widget.is-talking .mm-mouth-idle {
+  opacity: 0;
+}
+
+.miss-minutes-widget.is-talking .mm-mouth-talk,
+.miss-minutes-widget.is-talking .mm-sound-waves {
+  opacity: 1;
+}
+
+.mm-mouth-talk {
+  transform-box: view-box;
+  transform-origin: 68px 79px;
+  transform: scaleY(var(--talk-open, 0.72));
+}
+
+/* Fallback animasi mulut berbicara natural saat Web Audio analyzer tidak aktif (mis. file://) */
+.miss-minutes-widget.is-talking.is-talk-fallback .mm-mouth-talk {
+  animation: missTalkFallback 0.42s ease-in-out infinite;
+}
+
+.miss-minutes-widget.is-talking .mm-wave-1 {
+  animation: soundWavePulse 0.85s ease-in-out infinite;
+}
+
+.miss-minutes-widget.is-talking .mm-wave-2 {
+  animation: soundWavePulse 0.85s ease-in-out 0.22s infinite;
+}
+
+@keyframes missTalkFallback {
+  0%,
+  100% {
+    transform: scaleY(0.32) scaleX(1.04);
+  }
+  25% {
+    transform: scaleY(1.05) scaleX(0.96);
+  }
+  50% {
+    transform: scaleY(0.55) scaleX(1.02);
+  }
+  75% {
+    transform: scaleY(0.92) scaleX(0.98);
+  }
+}
+
+@keyframes soundWavePulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
 @keyframes missFloat {
   0%,
   100% {
@@ -1852,6 +2034,7 @@ body.has-demo-bar .envelope-card {
 
   .ambient-bg,
   .crt-boot-overlay,
+  .sound-toggle,
   .stage-cover,
   .stage-notfound,
   .letter-actions,

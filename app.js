@@ -54,10 +54,13 @@
     nfBrand: document.getElementById("nf-brand"),
     nfMeta: document.getElementById("nf-meta"),
 
-    // Demo bar, Miss Minutes, CRT overlay & Toast
+    // Demo bar, Audio, Miss Minutes, CRT overlay & Toast
     demoBar: document.getElementById("demo-bar"),
     demoSelect: document.getElementById("demo-select"),
     demoCopyUrl: document.getElementById("demo-copy-url"),
+    bgAudio: document.getElementById("bg-audio"),
+    btnSound: document.getElementById("btn-sound"),
+    soundLabel: document.getElementById("sound-label"),
     crtOverlay: document.getElementById("crt-boot-overlay"),
     missWidget: document.getElementById("miss-minutes-widget"),
     missBtn: document.getElementById("miss-minutes-btn"),
@@ -76,6 +79,14 @@
   let missPaused = false;
   let missPos = { x: 0, y: 0 };
   let missLineIndex = 0;
+
+  // State Audio & Lip-Sync Miss Minutes
+  let userMuted = false;
+  let audioCtx = null;
+  let analyser = null;
+  let analyserData = null;
+  let lipSyncRaf = null;
+  let useLiveAnalyser = false;
 
   function computeInitials(name, fallback) {
     if (fallback && fallback.trim()) return fallback.trim().slice(0, 2).toUpperCase();
@@ -477,6 +488,174 @@
   }
 
   /* ------------------------------------------------------------------------
+     Audio Latar (Autoplay + Mute/Unmute) & Animasi Mulut Miss Minutes
+     ------------------------------------------------------------------------ */
+  function updateSoundUI(isPlaying) {
+    if (el.btnSound) {
+      el.btnSound.classList.toggle("is-playing", isPlaying);
+      el.btnSound.setAttribute("aria-pressed", String(isPlaying));
+    }
+    if (el.soundLabel) {
+      el.soundLabel.textContent = isPlaying ? "SOUND ON" : "SOUND OFF";
+    }
+    if (el.missWidget) {
+      el.missWidget.classList.toggle("is-talking", isPlaying);
+      el.missWidget.classList.toggle("is-talk-fallback", isPlaying && !useLiveAnalyser);
+      if (!isPlaying) {
+        el.missWidget.style.removeProperty("--talk-open");
+      }
+    }
+  }
+
+  function setupAudioAnalyser() {
+    if (analyser || !el.bgAudio) return;
+    // Hanya gunakan Web Audio MediaElementSource di http/https agar aman dari pembatasan CORS file://
+    const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!isHttp || !AudioCtx) {
+      useLiveAnalyser = false;
+      return;
+    }
+
+    try {
+      audioCtx = new AudioCtx();
+      const source = audioCtx.createMediaElementSource(el.bgAudio);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.65;
+      source.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      analyserData = new Uint8Array(analyser.frequencyBinCount);
+      useLiveAnalyser = true;
+    } catch {
+      useLiveAnalyser = false;
+    }
+  }
+
+  function stopLipSyncLoop() {
+    if (lipSyncRaf) {
+      cancelAnimationFrame(lipSyncRaf);
+      lipSyncRaf = null;
+    }
+  }
+
+  function startLipSyncLoop() {
+    stopLipSyncLoop();
+    if (!useLiveAnalyser || !analyser || !analyserData || !el.missWidget) return;
+
+    function tick() {
+      if (!el.bgAudio || el.bgAudio.paused || el.bgAudio.muted) {
+        stopLipSyncLoop();
+        return;
+      }
+
+      analyser.getByteFrequencyData(analyserData);
+      // Hitung energi rata-rata frekuensi vokal/musik utama
+      let sum = 0;
+      const sampleCount = Math.min(48, analyserData.length);
+      for (let i = 1; i < sampleCount; i++) {
+        sum += analyserData[i];
+      }
+      const avg = sum / Math.max(1, sampleCount - 1);
+      // Petakan ke bukaan mulut (0.28 = hampir menutup, 1.18 = terbuka ekspresif)
+      const openness = Math.min(1.18, Math.max(0.28, 0.28 + (avg / 95) * 0.92));
+      el.missWidget.style.setProperty("--talk-open", openness.toFixed(3));
+
+      lipSyncRaf = requestAnimationFrame(tick);
+    }
+
+    lipSyncRaf = requestAnimationFrame(tick);
+  }
+
+  async function playBackgroundSound(fromUserGesture = false) {
+    if (!el.bgAudio) return false;
+    if (userMuted && !fromUserGesture) return false;
+
+    if (fromUserGesture) {
+      setupAudioAnalyser();
+      if (audioCtx && audioCtx.state === "suspended") {
+        try {
+          await audioCtx.resume();
+        } catch {
+          // Abaikan jika resume gagal
+        }
+      }
+    }
+
+    try {
+      el.bgAudio.muted = false;
+      el.bgAudio.loop = true;
+      await el.bgAudio.play();
+      updateSoundUI(true);
+      startLipSyncLoop();
+      return true;
+    } catch {
+      updateSoundUI(false);
+      return false;
+    }
+  }
+
+  function muteBackgroundSound() {
+    userMuted = true;
+    if (el.bgAudio) {
+      el.bgAudio.pause();
+    }
+    stopLipSyncLoop();
+    updateSoundUI(false);
+  }
+
+  function initAudioController() {
+    if (!el.bgAudio) return;
+
+    const soundSrc = config.event?.sound || "sound.mp3";
+    if (soundSrc && el.bgAudio.getAttribute("src") !== soundSrc) {
+      el.bgAudio.src = soundSrc;
+    }
+    el.bgAudio.volume = 0.78;
+    el.bgAudio.loop = true;
+
+    el.bgAudio.addEventListener("play", () => {
+      updateSoundUI(true);
+      startLipSyncLoop();
+    });
+    el.bgAudio.addEventListener("pause", () => {
+      stopLipSyncLoop();
+      updateSoundUI(false);
+    });
+
+    el.btnSound?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (el.bgAudio.paused || el.bgAudio.muted) {
+        userMuted = false;
+        playBackgroundSound(true);
+      } else {
+        muteBackgroundSound();
+      }
+    });
+
+    // Coba autoplay langsung saat masuk halaman
+    playBackgroundSound(false).then((started) => {
+      if (started) return;
+
+      // Jika browser memblokir autoplay sebelum ada klik/tap, nyalakan otomatis di interaksi pertama
+      const unlockOnce = (event) => {
+        document.removeEventListener("pointerdown", unlockOnce);
+        document.removeEventListener("keydown", unlockOnce);
+        // Jika pengguna langsung menekan tombol Sound, biarkan handler klik tombol yang mengatur
+        if (el.btnSound && event?.target && el.btnSound.contains(event.target)) {
+          return;
+        }
+        if (!userMuted && el.bgAudio && el.bgAudio.paused) {
+          playBackgroundSound(true);
+        }
+      };
+
+      document.addEventListener("pointerdown", unlockOnce, { passive: true });
+      document.addEventListener("keydown", unlockOnce, { passive: true });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Interaksi Maskot Hologram Miss Minutes
      ------------------------------------------------------------------------ */
   function showMissBubble(text, durationMs = 3400) {
@@ -583,6 +762,7 @@
     setupDemoBar(slug);
     triggerCrtEffect("boot");
     initMissMinutesRoaming();
+    initAudioController();
 
     // Sapaan singkat awal dari Miss Minutes setelah TV CRT selesai menyala
     setTimeout(() => {

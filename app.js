@@ -47,8 +47,6 @@
     senderGroup: document.getElementById("sender-group"),
 
     btnClose: document.getElementById("btn-close"),
-    btnCopyQuote: document.getElementById("btn-copy-quote"),
-    btnPrint: document.getElementById("btn-print"),
 
     // Fallback
     nfBrand: document.getElementById("nf-brand"),
@@ -710,37 +708,6 @@
           missPaused = false;
         }
       }, 2400);
-    });
-
-    el.btnCopyQuote?.addEventListener("click", async () => {
-      if (!activeMember) return;
-      const closingLine = activeMember.closing || config.event?.closing || "";
-      const signatureBlock = [
-        closingLine,
-        `— ${config.event?.senderName || ""} (${config.event?.groupName || ""})`,
-      ]
-        .filter(Boolean)
-        .join("\n");
-
-      const textToCopy = [
-        `Untuk ${activeMember.name}`,
-        activeMember.headline ? `"${activeMember.headline}"` : "",
-        ...(activeMember.paragraphs || []),
-        signatureBlock,
-      ]
-        .filter(Boolean)
-        .join("\n\n");
-
-      try {
-        await navigator.clipboard.writeText(textToCopy);
-        showToast("Pesan afirmasi berhasil disalin!");
-      } catch {
-        showToast("Gagal menyalin otomatis. Kamu bisa blok teks secara manual.");
-      }
-    });
-
-    el.btnPrint?.addEventListener("click", () => {
-      window.print();
     });
   }
 

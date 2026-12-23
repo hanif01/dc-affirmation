@@ -16,7 +16,7 @@ window.CARD_CONFIG = {
    * pemilih demo di bagian bawah layar.
    * Ubah ke `false` sebelum QR Code dibagikan ke anggota kelompok!
    */
-  demoMode: true,
+  demoMode: false,
 
   /** Informasi umum acara & pengirim */
   event: {
